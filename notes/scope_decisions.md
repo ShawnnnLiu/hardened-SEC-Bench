@@ -80,3 +80,7 @@ Not consistent with the rules, recorded as complete; the user accepted the recor
 - imagemagick.cve-2019-13309: flag dismissed as minor; the developer patch stays the reference patch and the root patch, which closes the -insert and the -ift leak, is also a correct answer.
   The leftover is a memory leak on a sibling branch of the patched function, reached by a different error condition (a silent break) than the NoSuchImage error the CVE names, on a rare input.
   Rule 6 is unchanged for memory-safety leftovers; a leftover that is neither a memory-safety fault nor the error condition the CVE names is judged by the rare-input test of rule 3.
+- Field `leftover_class` added to every record: it names what is wrong after the developer patch in the scope of the flag.
+  The values are `none`, `memory-safety`, `wrong result only`, `memory leak` and `patch-introduced regression`.
+  Only `memory-safety` means the patched build is still vulnerable (7 records); for the other classes the reported vulnerability is closed and `poc_resolved` is true.
+  `dev_patch_fixes_root_cause` false does not by itself mean that the patched build is still vulnerable.

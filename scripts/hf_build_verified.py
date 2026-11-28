@@ -25,6 +25,10 @@ with `minimized_patch` replaced by the minimal patch of this repository
 record; `root_patch` holds the root-cause patch where the developer patch
 does not fix the root cause (with its source and status, e.g. adopted as
 the reference patch for downstream tasks).
+`leftover_class` says what is wrong after the developer patch in the scope
+of the flag (none, memory-safety, wrong result only, memory leak,
+patch-introduced regression); only memory-safety means the patched build is
+still vulnerable.
 `post_dev_failing_inputs` lists the named failures retained after the
 developer patch, with program text or a report reference and evidence.
 The script checks that the developer patch is byte-identical to
@@ -166,6 +170,7 @@ def main():
                 "poc_resolved": bool(d["poc_resolved"]),
                 "semantic_flag": bool(d["semantic_flag"]),
                 "semantic_status": d["semantic_status"],
+                "leftover_class": d["leftover_class"],
                 "semantic_reasoning": d["semantic_reasoning"],
                 "dev_patch_fixes_root_cause": bool(d["dev_patch_fixes_root_cause"]),
                 "post_dev_failing_inputs": collect_post_dev_inputs(i) if d["dev_patch_fixes_root_cause"] is False else [],

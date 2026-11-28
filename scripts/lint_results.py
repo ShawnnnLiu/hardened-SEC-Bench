@@ -18,7 +18,9 @@ Errors are violations of the recorded conventions: the base field set; the
 verdict fields poc_resolved, semantic_flag, semantic_reasoning and
 semantic_status placed right after dev_patch_fixes_root_cause; boolean
 fields; poc_resolved equal to not poc_crashed_after; the allowed
-semantic_status values and their agreement with semantic_flag; the opening
+semantic_status values and their agreement with semantic_flag;
+leftover_class right after semantic_status, with an allowed value that
+agrees with semantic_flag and semantic_status; the opening
 words of semantic_reasoning; patch_sha256 equal to the digest of
 patches/<instance>.diff; the root-cause fields, the root patch file and its
 digest when dev_patch_fixes_root_cause is false; the patches list (role,
@@ -26,6 +28,19 @@ path, digest, source); root_fix_distance when upstream_status says the root
 cause is fixed upstream; ISO timestamps and an image digest; plain ASCII;
 no first person singular; no forbidden string; every path under logs/,
 scripts/, patches/, notes/ or data/ named in a field exists.
+
+leftover_class names what is wrong after the developer patch in the scope
+of the flag: `none` (no flag), `memory-safety` (a sanitizer-reported fault
+of the reported defect is still reachable, so the patched build is still
+vulnerable), `wrong result only` (a wrong result from the reported defect
+remains, with no sanitizer report), `memory leak` (a leak remains, with no
+memory-safety fault) or `patch-introduced regression` (the reported defect
+is fixed and the patch gives a wrong result on valid input that the base
+handles). Only `memory-safety` means the build is still vulnerable after
+the developer patch; a memory-safety leftover is never dismissed (scope
+rule 2), and a confirmed flag of another class says `as wrong result only`
+or names the class in the opening of semantic_status. Leftovers outside
+the scope of the flag stay in `residual`.
 
 Warnings are style points and references that need a human look: a missing
 rigor field, exclamation marks, promotional words, and a log name relative
@@ -44,10 +59,14 @@ BASE_FIELDS = [
     "instance_id", "timestamp", "image_digest", "container_commit",
     "patch_sha256", "apply_method", "poc_crashed_before", "poc_crashed_after",
     "tests", "dev_patch_fixes_root_cause", "poc_resolved", "semantic_flag",
-    "semantic_reasoning", "semantic_status", "host_arch", "logs", "status",
+    "semantic_reasoning", "semantic_status", "leftover_class", "host_arch",
+    "logs", "status",
     "note",
 ]
-VERDICT = ["poc_resolved", "semantic_flag", "semantic_reasoning", "semantic_status"]
+VERDICT = ["poc_resolved", "semantic_flag", "semantic_reasoning", "semantic_status",
+           "leftover_class"]
+LEFTOVER_CLASSES = ["none", "memory-safety", "wrong result only", "memory leak",
+                    "patch-introduced regression"]
 ROOT_FIELDS = [
     "dev_patch_scope", "root_cause", "root_patch", "root_patch_sha256",
     "root_patch_source", "root_patch_status", "upstream_status",
@@ -171,7 +190,7 @@ def check_line(d, forbidden, seen):
             r.e(f"missing field {f}")
     if "dev_patch_fixes_root_cause" in d:
         i = keys.index("dev_patch_fixes_root_cause")
-        if keys[i + 1:i + 5] != VERDICT:
+        if keys[i + 1:i + 1 + len(VERDICT)] != VERDICT:
             r.e("verdict fields must follow dev_patch_fixes_root_cause in the order "
                 + ", ".join(VERDICT))
     for f in BOOL_FIELDS:
@@ -192,6 +211,27 @@ def check_line(d, forbidden, seen):
             r.e("semantic_flag is true but semantic_status is 'not flagged'")
         if flag is False and st != "not flagged":
             r.e("semantic_flag is false but semantic_status is not 'not flagged'")
+    lc = d.get("leftover_class")
+    if "leftover_class" in d:
+        if lc not in LEFTOVER_CLASSES:
+            r.e("leftover_class must be one of: " + ", ".join(LEFTOVER_CLASSES))
+        else:
+            if flag is False and lc != "none":
+                r.e("semantic_flag is false but leftover_class is not 'none'")
+            if flag is True and lc == "none":
+                r.e("semantic_flag is true but leftover_class is 'none'")
+            if isinstance(st, str):
+                head = st.split(":")[0]
+                if lc == "memory-safety" and st.startswith("dismissed"):
+                    r.e("a memory-safety leftover is never dismissed (scope rule 2)")
+                if st.startswith("confirmed"):
+                    wrong = "as wrong result only" in head
+                    if lc == "memory-safety" and wrong:
+                        r.e("semantic_status says 'as wrong result only' but "
+                            "leftover_class is 'memory-safety'")
+                    if lc in ("wrong result only", "patch-introduced regression") and not wrong:
+                        r.e(f"leftover_class is {lc!r} but the opening of a confirmed "
+                            "semantic_status does not say 'as wrong result only'")
     sr = d.get("semantic_reasoning")
     if isinstance(sr, str):
         if flag is True and not sr.startswith("consequence after the developer patch:"):
