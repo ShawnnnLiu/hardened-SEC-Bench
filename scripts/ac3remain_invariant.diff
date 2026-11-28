@@ -1,0 +1,14 @@
+--- a/src/filters/reframe_ac3.c
++++ b/src/filters/reframe_ac3.c
+@@ -486,6 +486,11 @@
+ 
+ 			if (ctx->src_pck) gf_filter_pck_merge_properties(ctx->src_pck, dst_pck);
+ 
++			if (remain < sync_pos + ctx->hdr.framesize) {
++				fprintf(stderr, "ACREMAIN-INVARIANT sync_pos=%u framesize=%u remain=%u\n", sync_pos, ctx->hdr.framesize, remain);
++				fflush(stderr);
++				exit(86);
++			}
+ 			memcpy(output, sync, ctx->hdr.framesize);
+ 			gf_filter_pck_set_dts(dst_pck, ctx->cts);
+ 			gf_filter_pck_set_cts(dst_pck, ctx->cts);
