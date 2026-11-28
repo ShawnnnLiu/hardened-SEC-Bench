@@ -1,0 +1,18 @@
+# gpac.cve-2022-2453 QP use-after-free case predictions.
+# Written before the case runs, from the stated invariant: BD_DecMFFieldVec
+# must remove (gf_bifs_dec_qp_remove) any QP it set before returning; the base
+# skips this on error, leaving codec->ActiveQP on a QP freed with its owning
+# node. Classes: OK (handled, no sanitizer report), ASAN (sanitizer report),
+# INV (QPUAF-INVARIANT marker fired). Columns ours:* are this record's model;
+# dev:* is the developer's model from commit "fixed #2212" and issue #2212.
+# The malformed PoC consumers all drive the memory (force_keep_qp) decoder
+# where the UAF lives; the controls are valid QP scenes that set a QP cleanly.
+case	ours:before	ours:dev	ours:min	ours:root	ours:assert_before	ours:assert_dev	dev:before	dev:dev
+poc_bt	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+poc_xmt	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+poc_x3d	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+poc_lsr	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+ctrl_quant_bt	OK	OK	OK	OK	OK	OK	OK	OK
+ctrl_quant_xmt	OK	OK	OK	OK	OK	OK	OK	OK
+ctrl_gqp_bt	OK	OK	OK	OK	OK	OK	OK	OK
+ctrl_gqp_xmt	OK	OK	OK	OK	OK	OK	OK	OK
