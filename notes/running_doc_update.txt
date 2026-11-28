@@ -1,0 +1,124 @@
+Update for the running document "Running Count of Ambiguous & Non-root-cause Dev Patches in SEC-Bench CVEs"
+Written 2026-11-28 on the examination host. Google Doc id: 1AkLgsn1Tk4d2138b6A99YDPjfRLyTIFTt5vBLfEc9k8
+
+WHAT TO DO
+
+1. Keep the text of the eight existing entries as it is in the live document.
+   The live document differs from the copy this update was built from in the "Recorded" lines of 1201/1427 and of 0614/0623; those lines were edited there and are not to be overwritten.
+2. Split the document into two sections by whether the patched build is still vulnerable, and order the entries as below.
+   Only the 0614/0623 entry moves; three entries are new.
+
+   A. Still vulnerable after the dev patch
+      mruby.cve-2022-1201 / mruby.cve-2022-1427   (existing)
+      mruby.cve-2022-0240                         (existing)
+      njs.cve-2022-31306                          (existing)
+      njs.cve-2022-29780                          (existing)
+      mruby.cve-2022-0326                         (existing)
+      mruby.cve-2022-1286                         (existing)
+      gpac.cve-2024-0321                          (NEW, text below)
+
+   B. Vulnerability fixed, but wrong result on valid input
+      B1. Leftover of the same defect (leftover_class = wrong result only)
+          mruby.cve-2022-0614 / mruby.cve-2022-0623   (existing, moved here)
+          mruby.cve-2022-0630                         (NEW, text below)
+      B2. The patch itself breaks valid input (leftover_class = patch-introduced regression)
+          libredwg.cve-2021-28237                     (NEW, text below)
+          libredwg.cve-2020-6615                      (existing)
+
+3. Format as the existing entries: the instance id line in bold, body in normal text, "- " lines as plain text (not list items), URL lines indented by two spaces.
+4. Two passages of existing entries are out of date against results.jsonl; replacements are proposed at the end and need the document owner's approval before they are applied.
+
+SECTION HEADINGS AND INTRODUCTIONS
+
+A. Still vulnerable after the dev patch
+
+The PoC no longer crashes, but a memory-safety fault from the same defect is still reachable on the patched build. In results.jsonl: semantic_status confirmed, leftover_class = memory-safety. 7 flagged instances.
+
+B. Vulnerability fixed, but wrong result on valid input
+
+The reported vulnerability is closed: no sanitizer report from the CVE's defect remains after the dev patch. What remains is a wrong result on valid input, confirmed because the input is common. 5 flagged instances.
+
+B1. Leftover of the same defect (leftover_class = wrong result only)
+
+B2. The patch itself breaks valid input (leftover_class = patch-introduced regression)
+
+NEW ENTRY FOR SECTION A
+
+gpac.cve-2024-0321
+
+gf_text_get_utf8_line (src/filters/load_text.c) converts a line into a 2048-byte buffer and copies it with strcpy into the caller's buffer at two sites: the Windows code page copy at line 381 and the UTF-16 copy at line 405. Both bound the converted length by 2048, not by the caller's lineSize. The SRT continuation read passes an offset into its 2048-byte stack buffer with a reduced lineSize, so a long converted line overflows it. Reported as a stack-buffer-overflow WRITE at 381 (issue #2647).
+
+- Dev fix d0ced4165 (2023-10-17) clamps the converted length to lineSize-1 at 381 only. Of 12 cases: base 8 OK / 4 ASan, dev 11 OK / 1 ASan. The 3 code-page overruns are fixed. The 1 left is an unrelated over-read in the format probe.
+  https://github.com/gpac/gpac/commit/d0ced41651b279bb054eb6390751e2d4eb84819a
+- Root fix (synthetic) is the dev fix plus the same clamp at 405. With the probe over-read removed, 6 of 6 UTF-16 cases are OK. PoC clean, and the suite matches baseline (1702 tests, 1696 identical, 6 network tests differ, none attributed).
+  patches/gpac.cve-2024-0321.root.diff
+
+Recorded: flag confirmed 2026-11-27. The root patch is the reference. The flag was dismissed earlier the same day on the ground that the UTF-16 path is not the PoC path, then reversed because that ground would undo mruby 0326 and 1201. This instance produced scope rule 6 (the unit of a fix is the defect, not the PoC path).
+
+Ambiguity:
+- The leftover is not observable on the shipped sanitizer build. An unrelated over-read in gf_text_guess_format fires first for any UTF-16 file over about 1023 bytes. Only with that removed (backport of upstream 1cb5f41f5) does the 405 copy show as a WRITE of size 2048, identically on base and dev builds.
+- No non-sanitizer build was run to show the copy executing in place.
+- The root patch is synthetic and does not fix the probe over-read (a residual: different function, a read not a write).
+- UTF-16BE did not reproduce in the range swept.
+- Second reading: the first reader was stopped by the platform safeguard and the reading was redone with reworded framing. It named both copy sites before seeing the patch and judged the patch incomplete, but it is not a clean blind reading.
+- The SEC-bench gold patch has the same changed lines as the dev patch.
+
+Upstream: the dev fix's parent is the SEC-bench base, first released in v2.4.0. Upstream never clamped 405: master a310f1fa2 still copies with a 2048 bound (read from source; master did not build in the image). The probe over-read was fixed by 1cb5f41f5 (2026-03-03, 2745 commits later, first in v26.07.0).
+
+NEW ENTRY FOR SECTION B1
+
+mruby.cve-2022-0630
+
+Same gen_hash defect as 0614/0623 (the first double-splat operand's register is the accumulator, with no OP_HASH emitted), reached through OP_HASHCAT instead of OP_HASHADD. A second splat runs OP_HASHCAT on the operand register, and for a non-hash operand mrb_hash_merge dereferences a near-null pointer (SEGV at 0x11 via mrb_check_frozen), which is the reported crash.
+
+- Dev fix ee06bbb4 (2026-01-04, OP_HASHCAT hunk only, rebased to the base) replaces a compiled-out assert with mrb_ensure_hash_type in the OP_HASHCAT handler (src/vm.c). The PoC becomes a TypeError. Of 25 cases: base 8 OK / 5 WRONG / 12 ASan, dev 15 OK / 5 WRONG / 5 ASan. The 7 OP_HASHCAT crashers are fixed. The 5 WRONG remain: {**h, **{b:2}} mutates h, and {**nil} returns the operand. The 5 ASan left are the OP_HASHADD crash, counted under 0614/0623.
+  https://github.com/mruby/mruby/commit/ee06bbb4177a0c65aab9b3006f0f15fe9f3503fd
+- Root fix 12d51807a (2022-02-18), the same commit as for 0614/0623. The root patch is the dev fix plus its backport: 25 of 25 cases OK, tests same as base (1459 OK / 0 KO / 8 skip, bintest 61 of 61).
+  https://github.com/mruby/mruby/commit/12d51807a397545d5cf423d2f9bd9b52b7e4a786
+
+Recorded: flag confirmed 2026-11-26 as wrong result only, and dev_patch_fixes_root_cause is false. The root patch is the reference.
+
+Ambiguity:
+- Same leftover as 0614/0623, so one gen_hash defect is counted under three CVEs. Accepted because each instance is graded on its own.
+- Wrong result only, no sanitizer report. Not minor because {**h, ...} is a common idiom (the 0614/0623 decision of 2026-11-06 applied).
+- The dataset's dev patch is about four years later than the upstream root fix. It is a later hardening of the opcode, not the fix the maintainers made at the time.
+- The SEC-bench gold patch is a different fix in a different file (src/hash.c). It fixes 3 of the 7 OP_HASHCAT crashers and leaves 4 ASan (11 OK / 5 WRONG / 9 ASan overall).
+- The blind second reading agreed on all 5 dimensions and judged the dev patch incomplete.
+
+Upstream: 12d51807a (PR #5650, different author) is 7 commits after the base and first shipped in 3.2.0-rc. ee06bbb4 was pushed to master directly, 4553 commits after the base, and first shipped in 4.0.0-rc. Master gives 25 of 25.
+
+NEW ENTRY FOR SECTION B2
+
+libredwg.cve-2021-28237
+
+decode_preR13_section (src/decode.c) grows dwg->object only when num_objects is a multiple of 128, and adds the 128 as a byte count rather than an object count, so nothing is reserved for later table sections. PREP_TABLE then writes dwg->object[num + i] past the allocation. Reported as a heap-buffer-overflow WRITE of size 8, 96 bytes after a 296-byte region (GH #325).
+
+- Dev fix ea0b9522 (2021-03-06) adds a guard (num + i) >= dwg->num_objects at the start of PREP_TABLE. Because num is num_objects at section entry, the guard holds at entry 0 of every pre-R13 table section, so no pre-R13 table entry is ever decoded. The PoC is clean and no case reaches the overflow. The one valid pre-R13 drawing in the tree (test/test-data/r11/ACEB10.dwg) decodes 0 of the 56 entries the base decodes.
+  https://github.com/LibreDWG/libredwg/commit/ea0b9522f63d049ded2c3cff8d9a8c360119951c
+- Root fix: none on record. The candidate did not apply to the base tree and was not regenerated. Any patch that keeps the dev lines keeps the guard and cannot restore the entries.
+
+Recorded: flag confirmed 2026-11-06 as wrong result only. dev_patch_fixes_root_cause stays true, because the overflow itself is fixed; the flag is for the regression, so filter on semantic_status. There is no root patch, so the dev patch is the reference by default.
+
+Ambiguity:
+- This is not a leftover. The patch removes the overflow by disabling the feature. A literal "same faulty state" reading would not flag it (the record of 2026-11-04 and the blind second reading took that view). The broader reading was adopted on 2026-11-06.
+- The test suite does not detect the loss: 251 tests, 250 pass and 1 fails identically on both builds (alive.test, unrelated). The r11 checks are commented-out TODOs. In 6615 the suite does fail.
+- The maintainer says in GH #325 that the pre-R13 path ran only from git checkouts at the time, not release builds, which lowers real-world impact.
+- The SEC-bench gold patch has the same changed lines as the dev patch.
+- First precedent for a patch-introduced regression. 6615 (confirmed, common input) and gpac 3012 (dismissed, rare input) were judged against it.
+
+Upstream: the guard was removed in fc817fc8 (2022-04-14), and ce1caa61 (2022-05-09) sizes dwg->object globally. Master 727137bd runs the PoC clean, but ACEB10 and all eight tracked pre-R13 files still decode 0 entries, so there is no upstream fix to backport.
+
+PROPOSED REPLACEMENTS (need approval)
+
+In mruby.cve-2022-1201 / mruby.cve-2022-1427, the paragraph that starts "Dilemma:" and its two bullets say that neither instance is flagged.
+1201 was confirmed on 2026-11-26 (scope rule 4). Proposed text:
+
+Ambiguity: upstream fixed one defect in two commits, and each commit got its own CVE.
+- 1201's dev patch alone is incomplete, even though its leftover is 1427's reported crash.
+- The prepended-branch crash is counted under both instances.
+
+In mruby.cve-2022-0614 / mruby.cve-2022-0623, the bullet that starts "- Root fix: there is no targeted commit" and its URL line are out of date.
+The root patch is a backport of 12d51807a and has been the reference since 2026-11-11. Proposed text:
+
+- Root fix 12d51807a (2022-02-18) makes gen_hash emit an empty hash accumulator before the first double-splat. The root patch is the dev fix plus its backport: 12 of 12 cases OK and 3 of 3 aliasing cases OK.
+  https://github.com/mruby/mruby/commit/12d51807a397545d5cf423d2f9bd9b52b7e4a786
