@@ -1,0 +1,26 @@
+diff --git a/src/easyaccess.cpp b/src/easyaccess.cpp
+index 1eed30c..059f4ff 100644
+--- a/src/easyaccess.cpp
++++ b/src/easyaccess.cpp
+@@ -23,6 +23,8 @@
+ // *****************************************************************************
+ // included header files
+ #include "easyaccess.hpp"
++#include <cstdio>
++#include <cstdlib>
+ 
+ // *****************************************************************************
+ namespace {
+@@ -175,7 +177,11 @@ namespace Exiv2 {
+                     md = md_st;
+                     break;
+                 }
+-                while (strcmp(sensKeys->keys[idx++], md_st->key().c_str()) != 0 && idx < cnt) {}
++                while (true) {
++                    if (idx >= sensKeys->count) { std::fprintf(stderr, "ISOSPEED-INVARIANT idx=%d count=%d\n", idx, sensKeys->count); std::fflush(stderr); std::abort(); }
++                    if (strcmp(sensKeys->keys[idx++], md_st->key().c_str()) == 0) break;
++                    if (!(idx < cnt)) break;
++                }
+             }
+             break;
+         }
