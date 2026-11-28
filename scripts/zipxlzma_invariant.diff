@@ -1,0 +1,39 @@
+diff --git a/libarchive/archive_read_support_format_zip.c b/libarchive/archive_read_support_format_zip.c
+index 677c437..80a2c64 100644
+--- a/libarchive/archive_read_support_format_zip.c
++++ b/libarchive/archive_read_support_format_zip.c
+@@ -2738,6 +2738,11 @@ archive_read_format_zip_read_data(struct archive_read *a,
+ 	return (ARCHIVE_OK);
+ }
+ 
++#if HAVE_LZMA_H && HAVE_LIBLZMA
++/* instrumentation: record whether lzma_end runs in the cleanup below */
++static int zipxlzma_freed_marker;
++#define lzma_end(s) do { zipxlzma_freed_marker = 1; (lzma_end)(s); } while (0)
++#endif
+ static int
+ archive_read_format_zip_cleanup(struct archive_read *a)
+ {
+@@ -2746,6 +2751,11 @@ archive_read_format_zip_cleanup(struct archive_read *a)
+ 
+ 	zip = (struct zip *)(a->format->data);
+ 
++#if HAVE_LZMA_H && HAVE_LIBLZMA
++	int zipxlzma_was_valid = zip->zipx_lzma_valid;
++	zipxlzma_freed_marker = 0;
++#endif
++
+ #ifdef HAVE_ZLIB_H
+ 	if (zip->stream_valid)
+ 		inflateEnd(&zip->stream);
+@@ -2757,6 +2767,10 @@ archive_read_format_zip_cleanup(struct archive_read *a)
+ 	}
+ #endif
+ 
++#if HAVE_LZMA_H && HAVE_LIBLZMA
++	if (zipxlzma_was_valid && !zipxlzma_freed_marker)
++		fprintf(stderr, "ZIPXLZMA-INVARIANT live lzma decoder at zip cleanup, lzma_end not called\n");
++#endif
+ #ifdef HAVE_BZLIB_H
+ 	if (zip->bzstream_valid) {
+ 		BZ2_bzDecompressEnd(&zip->bzstream);

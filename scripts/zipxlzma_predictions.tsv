@@ -1,0 +1,11 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc	ASAN	OK	INV	OK	ASAN	OK
+lzma_trunc	ASAN	OK	INV	OK	ASAN	OK
+lzma_badmagic	ASAN	OK	INV	OK	ASAN	OK
+lzma_badprops	ASAN	OK	INV	OK	ASAN	OK
+xz_badstream	ASAN	OK	INV	OK	ASAN	OK
+store_ok	OK	OK	OK	OK	OK	OK
+deflate_bad	OK	OK	OK	OK	OK	OK
+trunc_header	OK	OK	OK	OK	OK	OK
+badmethod	OK	OK	OK	OK	OK	OK
+valid_lzma	OK	OK	OK	OK	OK	OK
