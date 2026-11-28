@@ -1,0 +1,12 @@
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+index 43c3200..0e48565 100644
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -6869,6 +6869,7 @@ GF_Err gf_avc_change_vui(GF_AVCConfig *avcc, GF_VUIInfo *vui_info)
+ 	avc.sps_active_idx = -1;
+ 
+ 	i=0;
++	if (!avcc) { fprintf(stderr, "\nAVCVUI-INVARIANT avcc=NULL\n"); fflush(stderr); exit(86); }
+ 	while ((slc = (GF_AVCConfigSlot *)gf_list_enum(avcc->sequenceParameterSets, &i))) {
+ 		u8 *no_emulation_buf = NULL;
+ 		u32 no_emulation_buf_size = 0, emulation_bytes = 0;
