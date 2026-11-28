@@ -1,0 +1,14 @@
+diff --git a/src/filters/load_text.c b/src/filters/load_text.c
+--- a/src/filters/load_text.c
++++ b/src/filters/load_text.c
+@@ -252,8 +252,9 @@
+ 		char szUTF[1024];
+-		u32 read = (u32) gf_fread(szUTF, 1023, test);
++		u32 read = (u32) gf_fread(szUTF, 1022, test);
+ 		if ((s32) read < 0) {
+ 			gf_fclose(test);
+ 			return GF_IO_ERR;
+ 		}
+ 		szUTF[read]=0;
++		szUTF[read+1]=0;
+ 		sptr = (u16*)szUTF;

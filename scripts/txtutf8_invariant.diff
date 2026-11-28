@@ -1,0 +1,13 @@
+diff --git a/src/filters/load_text.c b/src/filters/load_text.c
+--- a/src/filters/load_text.c
++++ b/src/filters/load_text.c
+@@ -379,3 +379,4 @@
+ 		}
++		if (j >= lineSize) { fprintf(stderr, "TXTLINE-INVARIANT u8 j=%u lineSize=%u\n", (u32) j, lineSize); fflush(stderr); exit(86); }
+ 		szLineConv[j] = 0;
+ 		strcpy(szLine, szLineConv);
+@@ -404,3 +405,4 @@
+ 	if (i == GF_UTF8_FAIL) i = 0;
++	if ((u32) i >= lineSize) { fprintf(stderr, "TXTLINE-INVARIANT u16 i=%u lineSize=%u\n", (u32) i, lineSize); fflush(stderr); exit(86); }
+ 	szLineConv[i] = 0;
+ 	strcpy(szLine, szLineConv);

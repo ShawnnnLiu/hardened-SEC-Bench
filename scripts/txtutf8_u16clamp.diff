@@ -1,0 +1,8 @@
+diff --git a/src/filters/load_text.c b/src/filters/load_text.c
+--- a/src/filters/load_text.c
++++ b/src/filters/load_text.c
+@@ -403,3 +403,4 @@
+ 	if (i == GF_UTF8_FAIL) i = 0;
++	if ((u32) i >= lineSize) i = lineSize-1;
+ 	szLineConv[i] = 0;
+ 	strcpy(szLine, szLineConv);
