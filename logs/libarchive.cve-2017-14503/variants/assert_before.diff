@@ -1,0 +1,25 @@
+diff --git a/libarchive/archive_read_support_format_lha.c b/libarchive/archive_read_support_format_lha.c
+index b8ef4ae..17e7518 100644
+--- a/libarchive/archive_read_support_format_lha.c
++++ b/libarchive/archive_read_support_format_lha.c
+@@ -34,6 +34,7 @@
+ #ifdef HAVE_STDLIB_H
+ #include <stdlib.h>
+ #endif
++#include <stdio.h> /* LHAENTRY instrumentation */
+ #ifdef HAVE_STRING_H
+ #include <string.h>
+ #endif
+@@ -1411,6 +1412,12 @@ lha_read_data_none(struct archive_read *a, const void **buff,
+ 		lha->end_of_entry = 1;
+ 		return (ARCHIVE_OK);
+ 	}
++	if (lha->entry_bytes_remaining < 0) {
++		fprintf(stderr, "LHAENTRY-INVARIANT entry_bytes_remaining=%lld < 0 "
++		    "in lha_read_data_none\n", (long long)lha->entry_bytes_remaining);
++		fflush(stderr);
++		abort();
++	}
+ 	/*
+ 	 * Note: '1' here is a performance optimization.
+ 	 * Recall that the decompression layer returns a count of
