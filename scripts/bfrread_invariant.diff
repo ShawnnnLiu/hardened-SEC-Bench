@@ -1,0 +1,26 @@
+--- a/src/decode.c
++++ b/src/decode.c
+@@ -2059,6 +2059,11 @@
+         }
+       info = &dwg->header.section_info[i];
+       /* endian specific code */
++      if (ptr + (32 + 64) > decomp_end) {
++        fprintf (stderr, "BFRREAD-INVARIANT site=entry i=%u avail=%ld size=%d\n",
++                 (unsigned)i, (long)(decomp_end - ptr), 32 + 64);
++        fflush (stderr); exit (86);
++      }
+       bfr_read (info, &ptr, 32 + 64);
+ 
+       LOG_TRACE ("\nsection_info[%d] fields:\n", i)
+@@ -2106,6 +2111,11 @@
+                 uint64_t address;
+               } page;
+               /* endian specific code: */
++              if (ptr + 16 > decomp_end) {
++                fprintf (stderr, "BFRREAD-INVARIANT site=page i=%u j=%u avail=%ld size=%d\n",
++                         (unsigned)i, (unsigned)j, (long)(decomp_end - ptr), 16);
++                fflush (stderr); exit (86);
++              }
+               bfr_read (&page, &ptr, 16);
+ #if 0
+               section_number = *((int32_t*)ptr);     // Index into SectionMap
