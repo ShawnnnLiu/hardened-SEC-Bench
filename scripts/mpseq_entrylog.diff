@@ -1,0 +1,11 @@
+diff --git a/src/media_tools/mpeg2_ps.c b/src/media_tools/mpeg2_ps.c
+--- a/src/media_tools/mpeg2_ps.c
++++ b/src/media_tools/mpeg2_ps.c
+@@ -266,6 +266,7 @@ int MPEG12_ParseSeqHdr(unsigned char *pbuffer, u32 buflen, s32 *have_mpeg2, u32
+ 	u32 scode, ix;
+ 	s32 found = -1;
+ 	*have_mpeg2 = 0;
++	fprintf(stderr, "MPSEQ-ENTRY buflen=%u b0=%02x b1=%02x b2=%02x b3=%02x\n", buflen, buflen>0?pbuffer[0]:0, buflen>1?pbuffer[1]:0, buflen>2?pbuffer[2]:0, buflen>3?pbuffer[3]:0);
+ 	buflen -= 6;
+ 	bitrate_int = 0;
+ 	for (ix = 0; ix < buflen; ix++, pbuffer++) {

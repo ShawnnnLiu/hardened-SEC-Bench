@@ -1,0 +1,12 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+len04	ASAN	OK	INV	OK	ASAN	OK
+len05	ASAN	OK	INV	OK	ASAN	OK
+len06	OK	OK	OK	OK	OK	OK
+len07	OK	OK	OK	OK	OK	OK
+len08	OK	OK	OK	OK	OK	OK
+len10	OK	OK	OK	OK	OK	OK
+len16	OK	OK	OK	OK	OK	OK
+len24	OK	OK	OK	OK	OK	OK
+seq08	OK	OK	OK	OK	OK	OK
+seq10	OK	OK	OK	OK	OK	OK
+poc	ASAN	OK	INV	OK	ASAN	OK
