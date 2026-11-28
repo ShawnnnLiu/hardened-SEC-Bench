@@ -1,0 +1,9 @@
+case	ours:before	ours:gold	ours:after	ours:assert_before	ours:assert_gold	ours:assert_dev
+poc_dash	ASAN	OK	OK	INV	OK	OK
+poc_reframe	ASAN	OK	OK	INV	OK	OK
+vedit3_dash	OK	OK	OK	OK	OK	OK
+vedit3_seek	OK	OK	OK	OK	OK	OK
+vrate_dash	OK	OK	OK	OK	OK	OK
+vnormal_remux	OK	OK	OK	OK	OK	OK
+vempty2_dash	OK	OK	OK	OK	OK	OK
+vfar_dash	OK	OK	OK	OK	OK	OK
