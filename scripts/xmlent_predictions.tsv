@@ -1,0 +1,27 @@
+# gpac.cve-2023-3012 entity-value invariant predictions
+# oracle: a malformed input (unterminated entity, or a reference to an entity whose value
+#   never closed) must be rejected (GF_CORRUPTED_DATA); a valid input, including a valid
+#   entity value that spans one or more 4096-byte read boundaries, must be accepted; no crash.
+# classes: OK (matches oracle), WRONG (contradicts oracle), ASAN (sanitizer report),
+#   INV (XMLENT-INVARIANT marker from scripts/xmlent_invariant.py at the entity-append site).
+# Builds: before=base, dev=developer patch, gold=strlen guard only, root=synthetic root patch
+#   (patches/gpac.cve-2023-3012.root.diff); assert_*=same source with scripts/xmlent_invariant.py.
+# History: the before/dev/gold/assert_before/assert_dev/assert_gold cells for poc, the four v_*,
+#   the three unterm_* and valid_xbuf were set earlier (2026-11-28T06:15Z, poc/valid/assert a
+#   forecast, unterm_dq a consistency check; valid_xbuf a consistency check of the second reading).
+# The root and assert_root columns and the two added cases span_cross_a and span_cross_b are
+#   written here before the root case matrix is run; two first-attempt cases (span_multi, exceeding
+#   the parser line_size cap, and span_quote_bnd, whose value ends exactly at the boundary) were
+#   discarded because they do not sit in the regression zone (see the note).
+case	mech:before	mech:dev	mech:gold	mech:root	mech:assert_before	mech:assert_dev	mech:assert_gold	mech:assert_root
+poc	ASAN	OK	WRONG	OK	INV	OK	INV	OK
+unterm_dq	WRONG	OK	WRONG	OK	WRONG	OK	WRONG	OK
+unterm_sq	WRONG	OK	WRONG	OK	WRONG	OK	WRONG	OK
+unterm_xbuf	WRONG	OK	WRONG	OK	WRONG	OK	WRONG	OK
+v_entity	OK	OK	OK	OK	OK	OK	OK	OK
+v_empty	OK	OK	OK	OK	OK	OK	OK	OK
+v_noentity	OK	OK	OK	OK	OK	OK	OK	OK
+v_two	OK	OK	OK	OK	OK	OK	OK	OK
+valid_xbuf	OK	WRONG	OK	OK	OK	WRONG	OK	OK
+span_cross_a	OK	WRONG	OK	OK	OK	WRONG	OK	OK
+span_cross_b	OK	WRONG	OK	OK	OK	WRONG	OK	OK
