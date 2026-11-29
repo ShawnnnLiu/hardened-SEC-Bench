@@ -84,3 +84,7 @@ Not consistent with the rules, recorded as complete; the user accepted the recor
   The values are `none`, `memory-safety`, `wrong result only`, `memory leak` and `patch-introduced regression`.
   Only `memory-safety` means the patched build is still vulnerable (7 records); for the other classes the reported vulnerability is closed and `poc_resolved` is true.
   `dev_patch_fixes_root_cause` false does not by itself mean that the patched build is still vulnerable.
+- Failed regression tests (decision of 2026-11-28): a failure counts as a regression only when a test that passes on the unpatched build fails because of the source change of the patch.
+  libredwg.cve-2020-6615 is the one such case among the 57 records (programs/alive.test, developer and gold patch).
+  The two unit tests that fail with the root patch of njs.cve-2022-31306 expect the defective behaviour, so they are not a regression and are not counted against the root patch; the flag on the developer patch is unchanged.
+  The unit-suite abort with the developer patch of njs.cve-2023-27728 comes from its test hunk, which carries the test of njs.cve-2023-27730 without that fix; the source hunk alone passes, so it is not a regression of the fix.
