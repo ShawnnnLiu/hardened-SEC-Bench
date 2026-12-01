@@ -1,0 +1,19 @@
+diff --git a/src/md4c.c b/src/md4c.c
+index 63244469..aaaaaaaa 100644
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -310,7 +310,13 @@
+ #if defined MD4C_USE_UTF16
+     #define md_strchr wcschr
+ #else
+-    #define md_strchr strchr
++    static const char* md_strchr_assert(const char* s, int c) {
++        if(c == 0) {
++            fprintf(stderr, "ISANYOF-INVARIANT palette=[%s]\n", s);
++            fflush(stderr);
++            abort();
++        }
++        return strchr(s, c);
++    }
++    #define md_strchr md_strchr_assert
+ #endif

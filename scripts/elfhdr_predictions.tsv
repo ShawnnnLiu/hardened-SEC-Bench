@@ -1,0 +1,11 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+c_valid64	OK	OK	OK	OK	OK	OK
+c_poc64_hi	ASAN	OK	INV	OK	ASAN	OK
+c_poc64_ents	ASAN	OK	INV	OK	ASAN	OK
+c_phnum0_64	OK	OK	OK	OK	ASAN	OK
+c_eofphoff64	OK	OK	OK	OK	ASAN	OK
+c_valid32	OK	OK	OK	OK	OK	OK
+c_poc32_ents	ASAN	OK	INV	OK	ASAN	OK
+c_poc1	OK	OK	OK	OK	ASAN	OK
+c_poc2	ASAN	OK	INV	OK	ASAN	OK
+c_poc3	ASAN	OK	INV	OK	ASAN	OK

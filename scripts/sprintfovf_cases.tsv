@@ -1,0 +1,21 @@
+check_poc	check	begin; r=sprintf(" %8646911284551352320d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+check_max	check	begin; r=sprintf("%9223372036854775807d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+check_str	check	begin; r=sprintf("%9223372036854775807s", "x"); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+check_phi	check	begin; r=sprintf("%.9223372036854775807d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+check_pb1	check	begin; r=sprintf("%.8646911284551352321d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+getnum_w1	getnum	begin; r=sprintf("%99999999999999999999d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+getnum_w2	getnum	begin; r=sprintf("%18446744073709551616d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+getnum_w3	getnum	begin; r=sprintf("%9999999999999999990d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+getnum_p1	getnum	begin; r=sprintf("%.99999999999999999999d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+halloc_w	halloc	begin; r=sprintf("%8646911284551352319d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+halloc_p	halloc	begin; r=sprintf("%.8646911284551352320d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+halloc_mid	halloc	begin; r=sprintf("%4611686018427387904d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+halloc_bnd	halloc	begin; r=sprintf("%8646911284551352320d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_w10	ok	begin; r=sprintf("%10d", 42); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_minus	ok	begin; r=sprintf("%-8d", 7); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_float	ok	begin; r=sprintf("%8.3f", 3.14159); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_hex	ok	begin; r=sprintf("%08x", 255); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_str	ok	begin; r=sprintf("%20s", "hi"); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_pct	ok	begin; r=sprintf("%d%%", 5); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_wbig	ok	begin; r=sprintf("%1000000d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end
+ok_pbig	ok	begin; r=sprintf("%.1000000d", 1); print "<<V:len=#{r.length} a=#{r[0,6].inspect} z=#{r[-6,6].inspect}>>\n"; rescue => e; print "<<E:#{e.class}>>\n"; end

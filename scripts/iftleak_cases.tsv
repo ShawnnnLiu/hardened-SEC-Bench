@@ -1,0 +1,17 @@
+ift_poc	-seed 0 -label %r%W&%tZRD%r%A -units PixelsPerCentimeter -caption %s%m%w ( magick:logo +repage ) ( magick:granite -shade 13x85 ) -compress RLE -combine -ift -complex magnitude-phase /tmp/o.miff
+ift_combine1	( magick:logo ) ( magick:granite ) -combine -ift /tmp/o.miff
+ift_1img	xc:red -ift /tmp/o.miff
+ift_2img	xc:red xc:blue -ift /tmp/o.miff
+ift_3img	xc:red xc:green xc:blue -ift /tmp/o.miff
+sib_clut_1img	xc:red -clut /tmp/o.miff
+sib_compare_1img	xc:red -compare /tmp/o.miff
+sib_composite_1img	xc:red -composite /tmp/o.miff
+sib_haldclut_1img	xc:red -hald-clut /tmp/o.miff
+route_convert_ift1	convert xc:red -ift /tmp/o.miff
+route_convert_ift2	convert xc:red xc:blue -ift /tmp/o.miff
+route_convert_clut	convert xc:red -clut /tmp/o.miff
+route_convert_compare	convert xc:red -compare /tmp/o.miff
+route_convert_composite	convert xc:red -composite /tmp/o.miff
+route_convert_haldclut	convert xc:red -hald-clut /tmp/o.miff
+ctl_montage_ift	montage xc:red -ift /tmp/o.miff
+ctl_combine_ok	( xc:red ) ( xc:blue ) -combine /tmp/o.miff

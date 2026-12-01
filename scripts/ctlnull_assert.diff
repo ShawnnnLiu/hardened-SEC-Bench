@@ -1,0 +1,44 @@
+diff --git a/src/iec61850/client/client_control.c b/src/iec61850/client/client_control.c
+index caa0714..e61fe1e 100644
+--- a/src/iec61850/client/client_control.c
++++ b/src/iec61850/client/client_control.c
+@@ -275,6 +275,7 @@ void
+ ControlObjectClient_setCommandTerminationHandler(ControlObjectClient self, CommandTerminationHandler handler,
+         void* handlerParameter)
+ {
++    if (self == NULL) { fprintf(stderr, "CTLNULL-INVARIANT ControlObjectClient_setCommandTerminationHandler\n"); return; }
+     self->commandTerminaionHandlerParameter = handlerParameter;
+     self->commandTerminationHandler = handler;
+ }
+@@ -325,6 +326,7 @@ ControlObjectClient_getLastError(ControlObjectClient self)
+ void
+ ControlObjectClient_setOrigin(ControlObjectClient self, const char* orIdent, int orCat)
+ {
++    if (self == NULL) { fprintf(stderr, "CTLNULL-INVARIANT ControlObjectClient_setOrigin\n"); return; }
+     if (self->orIdent != NULL)
+         GLOBAL_FREEMEM(self->orIdent);
+ 
+@@ -479,6 +481,7 @@ prepareOperParameters(ControlObjectClient self, MmsValue* ctlVal, uint64_t operT
+ bool
+ ControlObjectClient_operate(ControlObjectClient self, MmsValue* ctlVal, uint64_t operTime)
+ {
++    if (self == NULL) { fprintf(stderr, "CTLNULL-INVARIANT ControlObjectClient_operate\n"); return false; }
+     bool success = false;
+ 
+     if (ctlVal == NULL) {
+@@ -706,6 +709,7 @@ prepareSBOwParameters(ControlObjectClient self, MmsValue* ctlVal)
+ bool
+ ControlObjectClient_selectWithValue(ControlObjectClient self, MmsValue* ctlVal)
+ {
++    if (self == NULL) { fprintf(stderr, "CTLNULL-INVARIANT ControlObjectClient_selectWithValue\n"); return false; }
+     bool retVal = true;
+ 
+     resetLastApplError(self);
+@@ -883,6 +887,7 @@ exit_function:
+ bool
+ ControlObjectClient_select(ControlObjectClient self)
+ {
++    if (self == NULL) { fprintf(stderr, "CTLNULL-INVARIANT ControlObjectClient_select\n"); return false; }
+     resetLastApplError(self);
+ 
+     char domainId[65];

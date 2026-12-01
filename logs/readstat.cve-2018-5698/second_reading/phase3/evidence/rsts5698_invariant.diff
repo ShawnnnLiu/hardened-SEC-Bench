@@ -1,0 +1,21 @@
+diff --git a/src/stata/readstat_dta_parse_timestamp.c b/src/stata/readstat_dta_parse_timestamp.c
+index 9593743..e95dfbf 100644
+--- a/src/stata/readstat_dta_parse_timestamp.c
++++ b/src/stata/readstat_dta_parse_timestamp.c
+@@ -317,6 +317,16 @@ _again:
+ 
+     if (cs < 40|| p != pe) {
+         if (ctx->error_handler) {
++            {
++                extern void abort(void);
++                int _bounded = 0; /* %.*s bounds the read to len; %*s does not */
++                size_t _rz; int _rnul = 0;
++                for (_rz = 0; _rz < (size_t)len; _rz++) { if (data[_rz] == '\0') { _rnul = 1; break; } }
++                if (!_bounded && !_rnul) {
++                    fprintf(stderr, "RSTS-INVARIANT dta_parse_timestamp: error format reads past the %d-byte data view\n", (int)len);
++                    fflush(stderr); abort();
++                }
++            }
+             snprintf(ctx->error_buf, sizeof(ctx->error_buf), "Invalid timestamp string (length=%d): %*s", (int)len, (int)-len, data);
+             ctx->error_handler(ctx->error_buf, ctx->user_ctx);
+         }

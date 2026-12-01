@@ -1,0 +1,9 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+cstz_size3_count0	ASAN	OK	INV	OK	ASAN	OK
+cstz_size3_count1	OK	OK	OK	OK	OK	OK
+cstz_size3_count2	OK	OK	OK	OK	OK	OK
+cstz_size3_count5	OK	OK	OK	OK	OK	OK
+cstz_size1_count0	ASAN	OK	INV	OK	ASAN	OK
+cstz_size255_count0	ASAN	OK	INV	OK	ASAN	OK
+cstz_size0_count0	OK	OK	OK	OK	OK	OK
+cstz_size0_count3	OK	OK	OK	OK	OK	OK

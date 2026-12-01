@@ -1,0 +1,17 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+badinput_poc	ASAN	OK	INV	OK	ASAN	OK
+badinput_devnull	ASAN	OK	INV	OK	ASAN	OK
+badinput_empty	ASAN	OK	INV	OK	ASAN	OK
+badinput_two	ASAN	OK	INV	OK	ASAN	OK
+optthrow_unrecognized	ASAN	OK	INV	OK	ASAN	OK
+optthrow_invalidquality	ASAN	OK	INV	OK	ASAN	OK
+optthrow_invalidgeom	ASAN	OK	INV	OK	ASAN	OK
+optthrow_badcolorspace	ASAN	OK	INV	OK	ASAN	OK
+entry_montage_poc	ASAN	OK	INV	OK	ASAN	OK
+listexit_format	ASAN	OK	ASAN	OK	ASAN	OK
+listexit_font	ASAN	OK	ASAN	OK	ASAN	OK
+success_rose	OK	OK	OK	OK	OK	OK
+success_tworose	OK	OK	OK	OK	OK	OK
+success_logo	OK	OK	OK	OK	OK	OK
+noalloc_version	OK	OK	OK	OK	OK	OK
+noalloc_usage	OK	OK	OK	OK	OK	OK

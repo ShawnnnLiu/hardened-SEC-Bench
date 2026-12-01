@@ -1,0 +1,15 @@
+case	ours:before	ours:after	ours:min	ours:gold	ours:upstream_master	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc_info	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+poc_inspect	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+over_max_info	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+over_max_inspect	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+trunc_2200_info	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+trunc_2200_inspect	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+trunc_1900_info	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+trunc_1900_inspect	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+trunc_1850_info	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+trunc_1850_inspect	ASAN	OK	OK	OK	OK	INV	OK	ASAN	OK
+fit_exact_info	OK	OK	OK	OK	OK	OK	OK	OK	OK
+fit_exact_inspect	OK	OK	OK	OK	OK	OK	OK	OK	OK
+trunc_fit_info	OK	OK	OK	OK	OK	OK	OK	OK	OK
+trunc_fit_inspect	OK	OK	OK	OK	OK	OK	OK	OK	OK

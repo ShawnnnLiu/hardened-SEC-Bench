@@ -1,0 +1,8 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after	ours:gold
+case_pnm2	OK	OK	OK	OK	OK	OK	OK
+case_pnm1	OK	OK	OK	OK	OK	OK	OK
+case_pn0	OK	OK	OK	OK	OK	OK	OK
+case_pn1	ASAN	OK	INV	OK	ASAN	OK	OK
+case_pn2	OK	OK	OK	OK	OK	OK	OK
+case_pn10	OK	OK	OK	OK	OK	OK	OK
+case_pn65536	OK	OK	OK	OK	OK	OK	OK

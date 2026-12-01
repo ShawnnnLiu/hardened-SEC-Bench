@@ -1,0 +1,30 @@
+# Predictions for imagemagick.cve-2022-48541, checked by scripts/check_predictions.py.
+# ours: derived from the invariant "every return from a MagickWand command function taken
+#   after NewImageStack()/ExpandFilenames() have allocated the image stack and the expanded
+#   argv must free them via DestroyXxx(); the -help usage-return omits it and leaks".
+# dev: the developer's own model from commit 155ebcd ("Added missing calls to destroy
+#   methods") and issue #2889 (identify -help leaks): every <cmd> -help usage-return leaks
+#   on base and is fixed after; it is uniform over the 11 command functions and does not
+#   account for the X11 compile gating that makes animate/display/import dead code in this image.
+# Provenance: the base/after/min/drop_id case runs were made during characterization before
+#   this file was written, so this is a consistency check, not a blind pre-registration
+#   (BRIEF point 4). Classes: OK no leak, ASAN LeakSanitizer report, INV marker fired.
+#   The assert_* columns run with leak detection off, so only the IDHELP-INVARIANT marker shows.
+case	ours:before	ours:after	ours:min	ours:drop_id	ours:assert_before	ours:assert_after	dev:before	dev:after
+id_help_n1	ASAN	OK	OK	ASAN	INV	INV	ASAN	OK
+id_dashhelp_n1	OK	OK	OK	OK	OK	OK	OK	OK
+id_help_extra_n1	ASAN	OK	OK	ASAN	INV	INV	ASAN	OK
+id_version_n1	OK	OK	OK	OK	OK	OK	OK	OK
+id_noargs_n1	OK	OK	OK	OK	OK	OK	OK	OK
+id_error_n1	OK	OK	OK	OK	OK	OK	OK	OK
+id_normal_n1	OK	OK	OK	OK	OK	OK	OK	OK
+res_mogrify_n1	ASAN	OK	ASAN	OK	OK	OK	ASAN	OK
+res_conjure_n1	ASAN	OK	ASAN	OK	OK	OK	ASAN	OK
+res_compare_n1	ASAN	OK	ASAN	OK	OK	OK	ASAN	OK
+res_composite_n1	ASAN	OK	ASAN	OK	OK	OK	ASAN	OK
+res_convert_n1	ASAN	OK	ASAN	OK	OK	OK	ASAN	OK
+res_montage_n1	ASAN	OK	ASAN	OK	OK	OK	ASAN	OK
+res_stream_n1	ASAN	OK	ASAN	OK	OK	OK	ASAN	OK
+x11_animate_n1	OK	OK	OK	OK	OK	OK	ASAN	OK
+x11_display_n1	OK	OK	OK	OK	OK	OK	ASAN	OK
+x11_import_n1	OK	OK	OK	OK	OK	OK	ASAN	OK

@@ -1,0 +1,9 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -4160,3 +4160,5 @@ WandPrivate MagickBooleanType CLIListOperatorImages(MagickCLI *cli_wand,
+           magnitude_image=RemoveFirstImageFromList(&_images);
+           phase_image=RemoveFirstImageFromList(&_images);
++          if ((magnitude_image != (Image *) NULL) && (phase_image == (Image *) NULL))
++            (void) fprintf(stderr,"IFTLEAK-INVARIANT ift-magnitude-not-freed\n");
+           if (phase_image == (Image *) NULL)

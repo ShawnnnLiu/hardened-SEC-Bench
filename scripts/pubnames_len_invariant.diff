@@ -1,0 +1,25 @@
+diff --git a/src/lib/libdwarf/dwarf_global.c b/src/lib/libdwarf/dwarf_global.c
+index 03ee0cd..b9f3984 100644
+--- a/src/lib/libdwarf/dwarf_global.c
++++ b/src/lib/libdwarf/dwarf_global.c
+@@ -35,6 +35,8 @@
+ #if defined(_WIN32) && defined(HAVE_STDAFX_H)
+ #include "stdafx.h"
+ #endif /* HAVE_STDAFX_H */
++#include <stdio.h>  /* PUBLEN-INVARIANT instrumentation */
++#include <stdlib.h> /* abort() */
+ 
+ #include "dwarf.h"
+ #include "libdwarf.h"
+@@ -391,6 +393,11 @@ _dwarf_internal_get_pubnames_like_data(Dwarf_Debug dbg,
+         pubnames_context->pu_dbg = dbg;
+         pubnames_context->pu_pub_offset = pubnames_section_offset;
+         pubnames_ptr_past_end_cu = pubnames_like_ptr + length;
++        if (pubnames_ptr_past_end_cu > section_end_ptr) {
++            fprintf(stderr,"PUBLEN-INVARIANT cu end past section end\n");
++            fflush(stderr);
++            abort();
++        }
+         pubnames_context->pu_pub_entries_end_ptr =
+             pubnames_ptr_past_end_cu;
+ 

@@ -1,0 +1,32 @@
+diff --git a/coders/png.c b/coders/png.c
+index dc8be52..630e379 100644
+--- a/coders/png.c
++++ b/coders/png.c
+@@ -4385,7 +4385,11 @@ static Image *ReadOneJNGImage(MngInfo *mng_info,
+     if (length != 0)
+       {
+         if (length > GetBlobSize(image))
+-          ThrowReaderException(CorruptImageError,"InsufficientImageDataInFile");
++          {
++            if (color_image != (Image *) NULL)
++              (void) fprintf(stderr,"JNGLEAK-INVARIANT insuff\n");
++            ThrowReaderException(CorruptImageError,"InsufficientImageDataInFile");
++          }
+         chunk=(unsigned char *) AcquireQuantumMemory(length+MagickPathExtent,
+           sizeof(*chunk));
+ 
+@@ -4417,8 +4421,12 @@ static Image *ReadOneJNGImage(MngInfo *mng_info,
+             jng_height=(size_t) ((p[4] << 24) | (p[5] << 16) |
+               (p[6] << 8) | p[7]);
+             if ((jng_width == 0) || (jng_height == 0))
+-              ThrowReaderException(CorruptImageError,
+-                "NegativeOrZeroImageSize");
++              {
++                if ((color_image != (Image *) NULL) || (chunk != (unsigned char *) NULL))
++                  (void) fprintf(stderr,"JNGLEAK-INVARIANT jhdr\n");
++                ThrowReaderException(CorruptImageError,
++                  "NegativeOrZeroImageSize");
++              }
+             jng_color_type=p[8];
+             jng_image_sample_depth=p[9];
+             jng_image_compression_method=p[10];

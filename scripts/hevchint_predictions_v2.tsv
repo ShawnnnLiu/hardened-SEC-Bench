@@ -1,0 +1,14 @@
+case	ours:before	ours:after	dev:before	dev:after	ours:assert_before	ours:assert_after	dev:assert_before
+poc	ASAN	OK	ASAN	OK	INV	OK	INV
+solo0	OK	OK	ASAN	OK	OK	OK	INV
+solo1	OK	OK	ASAN	OK	INV	OK	INV
+solo1mid	OK	OK	ASAN	OK	INV	OK	INV
+solo2	OK	OK	OK	OK	OK	OK	OK
+solo3	OK	OK	OK	OK	OK	OK	OK
+solo5	OK	OK	OK	OK	OK	OK	OK
+valid	OK	OK	OK	OK	OK	OK	OK
+agg0	OK	OK	ASAN	OK	OK	OK	INV
+agg1	ASAN	OK	ASAN	OK	INV	OK	INV
+agg2	OK	OK	OK	OK	OK	OK	OK
+agg3	OK	OK	OK	OK	OK	OK	OK
+agg5	OK	OK	OK	OK	OK	OK	OK

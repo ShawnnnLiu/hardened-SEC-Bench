@@ -1,0 +1,17 @@
+case	ours:fxonly	ours:fyonly
+ctl_n1	OK	OK
+ctl_n2	OK	OK
+ctl_n3	OK	OK
+ctl_n4	OK	OK
+ctl_n5	OK	OK
+ctl_n6	OK	OK
+ctl_n7	OK	OK
+fx_n1	OK	ASAN
+fx_n2	OK	ASAN
+fy_n1	ASAN	OK
+fy_n2	ASAN	OK
+fy_n3	ASAN	OK
+fy_n4	ASAN	OK
+both_n1	ASAN	ASAN
+both_n2	ASAN	ASAN
+both_n3	ASAN	ASAN

@@ -1,0 +1,23 @@
+# predictions for gpac.cve-2021-40575, mechanism model (ours) and developer model (dev)
+# classes: OK clean exit 0, ASAN sanitizer report, INV MPGVIDSC-INVARIANT marker,
+#   WRONG non-zero exit with no sanitizer report, - no prediction
+# ours: remain<5 reaches the parse-headers point before a start-code subtraction (M4V_VOS -5) and
+#   remain underflows to -1, then the loop-entry memcpy(ctx->hdr_store,start,remain) runs with the
+#   negative size; the developer guard if(remain<5) break before parse-headers restores remain>=5.
+# dev model: from commit 5f2c2a16 "fixed #1905" and its comment "not enough bytes to parse start
+#   code"; the size boundary (trunc4999 vs trunc5000) is outside the developer's stated reasoning,
+#   marked -.
+# poc_add oracle: the PoC is a trackless malformed MPEG-4 Visual ES; on a build where the crash is
+#   fixed, MP4Box -add rejects it cleanly ("No valid track to import", exit 1, no sanitizer), which
+#   is class WRONG (non-zero exit, no fault). The poc_add before and dev cells were first seen in
+#   the staged/exploratory run and are consistency checks; the assert columns are forecasts.
+case	ours:before	ours:dev	ours:assert_before	ours:assert_dev	dev:before	dev:dev
+poc_info	ASAN	OK	INV	OK	ASAN	OK
+poc_add	ASAN	WRONG	INV	WRONG	ASAN	WRONG
+trunc5000_info	ASAN	OK	INV	OK	ASAN	OK
+trunc4999_info	OK	OK	OK	OK	-	-
+ctrl_m4v_info	OK	OK	OK	OK	OK	OK
+ctrl_m4v_add	OK	OK	OK	OK	OK	OK
+ctrl_m1v_info	OK	OK	OK	OK	OK	OK
+ctrl_m1v_add	OK	OK	OK	OK	OK	OK
+ctrl_mpg_info	OK	OK	OK	OK	OK	OK

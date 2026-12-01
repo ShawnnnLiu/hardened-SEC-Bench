@@ -1,0 +1,8 @@
+diff --git a/coders/rla.c b/coders/rla.c
+--- a/coders/rla.c
++++ b/coders/rla.c
+@@ -288,2 +288,4 @@ static Image *ReadRLAImage(const ImageInfo *image_info,ExceptionInfo *exception)
+     offset=SeekBlob(image,scanlines[image->rows-y-1],SEEK_SET);
++    if ((offset < 0) && (scanlines != (MagickOffsetType *) NULL))
++      (void) fprintf(stderr,"RLASCAN-INVARIANT live scanlines at SeekBlob error exit\n");
+     if (offset < 0)

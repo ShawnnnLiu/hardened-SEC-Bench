@@ -1,0 +1,17 @@
+id_help_n1	identify -help
+id_dashhelp_n1	identify --help
+id_help_extra_n1	identify -help zz yy
+id_version_n1	identify -version
+id_noargs_n1	identify
+id_error_n1	identify -nosuchoption
+id_normal_n1	identify rose:
+res_mogrify_n1	mogrify -help
+res_conjure_n1	conjure -help zz
+res_compare_n1	compare -help zz
+res_composite_n1	composite -help zz yy xx
+res_convert_n1	convert -help zz
+res_montage_n1	montage -help zz
+res_stream_n1	stream -help zz
+x11_animate_n1	animate -help zz
+x11_display_n1	display -help zz
+x11_import_n1	import -help zz

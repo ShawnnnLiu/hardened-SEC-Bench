@@ -1,0 +1,32 @@
+# gpac.cve-2022-1795 GlobalQuantizer reference-count case predictions.
+# Invariant: in BM_ParseGlobalQuantizer (src/bifs/memory_decoder.c) the
+# QuantizationParameter / scene node reference count (sgprivate->num_instances)
+# must be changed only through balanced gf_node_register / gf_node_unregister
+# calls, so the node is freed exactly once: never while the scenegraph still
+# holds it (premature free -> use-after-free) and never left unreachable
+# (reference-count underflow -> leak).
+# Faulty states, both in BM_ParseGlobalQuantizer:
+#  - error branch (tag != QuantizationParameter): base calls gf_node_unregister
+#    on the node even when it is a USE node the scene owns (num_instances>0),
+#    freeing it early -> UAF (the dataset PoC). Hunk 1 guards this.
+#  - valid branch (tag == QuantizationParameter): base writes num_instances=2,
+#    which over-counts a USE'd QP (freed early -> UAF, the "use" case). The
+#    developer patch c535bad5 replaces it with two gf_node_unregister calls, a
+#    typo that underflows a fresh QP (num_instances 0) -> leak ("fresh","two").
+#    Upstream bf35245e corrects it to two gf_node_register (the root patch).
+# Classes: OK (clean), ASAN (any sanitizer report: ASAN-UAF or ASAN-LEAK),
+# INV (the GLOBALQP-INVARIANT marker fired: gf_node_unregister entered with
+# num_instances==0), "-" no prediction.
+# Consistency note: the before/gold/dev/root columns were established by
+# exploratory dumps before this file; they are a consistency check. The
+# assert_* columns are predicted here before those instrumented builds run.
+# dev:* is the developer's model from commit "fixed #2194" and issue #2194,
+# which intends balanced registration on both branches and so predicts no
+# sanitizer report after the patch; it does not predict the register/unregister
+# typo it shipped (the fresh/two leak, fixed by the same author in bf35245e).
+case	ours:before	ours:gold	ours:dev	ours:root	ours:assert_before	ours:assert_dev	ours:assert_root	dev:before	dev:dev
+poc	ASAN	OK	OK	OK	ASAN	OK	OK	ASAN	OK
+fresh	OK	OK	ASAN	OK	OK	INV	OK	OK	OK
+two	OK	OK	ASAN	OK	OK	INV	OK	OK	OK
+use	ASAN	ASAN	OK	OK	ASAN	OK	OK	ASAN	OK
+plain	OK	OK	OK	OK	OK	OK	OK	OK	OK

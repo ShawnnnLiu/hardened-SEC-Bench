@@ -1,0 +1,30 @@
+insert_i0	xc:red xc:green xc:blue -insert 0 /tmp/o.miff
+insert_i1	xc:red xc:green xc:blue -insert 1 /tmp/o.miff
+insert_i2	xc:red xc:green xc:blue -insert 2 /tmp/o.miff
+insert_i3	xc:red xc:green xc:blue -insert 3 /tmp/o.miff
+insert_i4	xc:red xc:green xc:blue -insert 4 /tmp/o.miff
+insert_i100	xc:red xc:green xc:blue -insert 100 /tmp/o.miff
+insert_ineg1	xc:red xc:green xc:blue -insert -1 /tmp/o.miff
+insert_ineg3	xc:red xc:green xc:blue -insert -3 /tmp/o.miff
+insert_ineg9	xc:red xc:green xc:blue -insert -9 /tmp/o.miff
+count_n1_i5	xc:red -insert 5 /tmp/o.miff
+count_n2_i5	xc:red xc:green -insert 5 /tmp/o.miff
+count_n4_i2	xc:red xc:green xc:blue xc:yellow -insert 2 /tmp/o.miff
+count_n4_i3	xc:red xc:green xc:blue xc:yellow -insert 3 /tmp/o.miff
+count_n4_i4	xc:red xc:green xc:blue xc:yellow -insert 4 /tmp/o.miff
+count_n4_i9	xc:red xc:green xc:blue xc:yellow -insert 9 /tmp/o.miff
+compare_poc	-seed 0 -quality 3 ( magick:logo +repage ) ( magick:wizard +repage ) -quiet -caption %h%U -compare -insert 2 /tmp/o.miff
+compare_i2	( xc:red ) ( xc:blue ) -compare -insert 2 /tmp/o.miff
+compare_i0	( xc:red ) ( xc:blue ) -compare -insert 0 /tmp/o.miff
+compare_i1	( xc:red ) ( xc:blue ) -compare -insert 1 /tmp/o.miff
+compare_alone	xc:red xc:blue -compare /tmp/o.miff
+route_convert_i5	convert xc:red xc:green xc:blue -insert 5 /tmp/o.miff
+route_montage_i5	montage xc:red xc:green -insert 5 /tmp/o.miff
+ift_1img	xc:red -ift /tmp/o.miff
+ift_2img	xc:red xc:blue -ift /tmp/o.miff
+ctl_swap	xc:red xc:green xc:blue -swap 0,2 /tmp/o.miff
+ctl_delete	xc:red xc:green xc:blue -delete 1 /tmp/o.miff
+ctl_insert_ok	xc:red xc:green xc:blue xc:yellow -insert 1 /tmp/o.miff
+ctl_clut_1img	xc:red -clut /tmp/o.miff
+ctl_composite_1img	xc:red -composite /tmp/o.miff
+ctl_hald_1img	xc:red -hald-clut /tmp/o.miff

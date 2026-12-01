@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_mp3.c b/src/filters/reframe_mp3.c
+index 096e0ce..e50e77a 100644
+--- a/src/filters/reframe_mp3.c
++++ b/src/filters/reframe_mp3.c
+@@ -668,6 +668,7 @@ GF_Err mp3_dmx_process(GF_Filter *filter)
+ 		}
+ 
+ 		if (!ctx->in_seek) {
++			fprintf(stderr, "MP3TRUNC-ENTRY bytes_skipped=%u size=%u remain=%u pck=%d is_eos=%d\n", bytes_skipped, size, remain, (pck!=NULL)?1:0, is_eos?1:0);
+ 			if (size > remain) {
+ 				GF_LOG(GF_LOG_WARNING, GF_LOG_MEDIA, ("[MP3Dmx] truncated frame of size %u (remains %u)\n", size, remain));
+ 				break;

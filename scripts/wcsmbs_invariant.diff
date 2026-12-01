@@ -1,0 +1,15 @@
+diff --git a/libarchive/archive_string.c b/libarchive/archive_string.c
+index bd39c96..b94c65a 100644
+--- a/libarchive/archive_string.c
++++ b/libarchive/archive_string.c
+@@ -809,6 +809,10 @@ archive_string_append_from_wcs(struct archive_string *as,
+ 			p = as->s + as->length;
+ 			end = as->s + as->buffer_length - MB_CUR_MAX -1;
+ 		}
++		if ((size_t)(p - as->s) + MB_CUR_MAX + 1 > as->buffer_length) {
++			fprintf(stderr, "WCSMBS-INVARIANT as_length=%zu buffer_length=%zu MB_CUR_MAX=%zu\n", (size_t)(p - as->s), as->buffer_length, (size_t)MB_CUR_MAX);
++			abort();
++		}
+ #if HAVE_WCRTOMB
+ 		n = wcrtomb(p, *w++, &shift_state);
+ #else

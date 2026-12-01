@@ -1,0 +1,14 @@
+case	ours:before	ours:after	ours:root	ours:assert_before	ours:assert_dev	ours:assert_root	dev:before	dev:after
+poc_dash	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+svc_dash	OK	OK	OK	OK	OK	OK	OK	OK
+svc_deca	OK	OK	OK	OK	OK	OK	OK	OK
+svc_inspect	OK	OK	OK	OK	OK	OK	OK	OK
+svc_dnal	OK	OK	OK	OK	OK	OK	OK	OK
+shvc_dash	OK	OK	OK	OK	OK	OK	OK	OK
+shvc_deca	OK	OK	OK	OK	OK	OK	OK	OK
+shvc_inspect	OK	OK	OK	OK	OK	OK	OK	OK
+shvc_dnal	OK	OK	OK	OK	OK	OK	OK	OK
+hockey_dash	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	-	-
+hockey_deca	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	-	-
+hockey_inspect	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	-	-
+hockey_dnal	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	-	-

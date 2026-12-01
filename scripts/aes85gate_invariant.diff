@@ -1,0 +1,26 @@
+instrumented libqpdf/Pl_ASCII85Decoder.cc
+diff --git a/libqpdf/Pl_ASCII85Decoder.cc b/libqpdf/Pl_ASCII85Decoder.cc
+index b8df3e8..8c71969 100644
+--- a/libqpdf/Pl_ASCII85Decoder.cc
++++ b/libqpdf/Pl_ASCII85Decoder.cc
+@@ -2,6 +2,8 @@
+ #include <qpdf/QTC.hh>
+ #include <stdexcept>
+ #include <string.h>
++#include <cstdio>
++#include <unistd.h>
+ 
+ Pl_ASCII85Decoder::Pl_ASCII85Decoder(char const* identifier, Pipeline* next) :
+     Pipeline(identifier, next),
+@@ -82,6 +84,11 @@ Pl_ASCII85Decoder::write(unsigned char* buf, size_t len)
+ 		}
+ 		else
+ 		{
++		    if (this->pos >= 5) {
++			fprintf(stderr, "GATE-INVARIANT pos=%zu\n", this->pos);
++			fflush(stderr);
++			_exit(86);
++		    }
+ 		    this->inbuf[this->pos++] = buf[i];
+ 		    if (pos == 5)
+ 		    {

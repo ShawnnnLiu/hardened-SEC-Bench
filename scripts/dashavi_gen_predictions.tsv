@@ -1,0 +1,17 @@
+# generated-case predictions written 2026-11-29T15:50:00Z.
+# before_gen was smoke-tested on the base during case construction (consistency check);
+# dev_gen, min_gen, gold_gen, assert_before_gen and assert_after_gen are predicted before their runs.
+# ours and the developer model agree: the developer (issue #2575) enumerates all four defect sites,
+# so both predict a crash for each mechanism-triggering case and OK for each control.
+# check_predictions collapses any marker to INV; the specific marker per case is in the gen case table.
+case	ours:before_gen	ours:dev_gen	ours:min_gen	ours:gold_gen	ours:assert_before_gen	ours:assert_after_gen	dev:before_gen	dev:assert_before_gen
+avi_idx_trunc0	ASAN	OK	OK	OK	INV	OK	ASAN	INV
+avi_idx_trunc16	ASAN	OK	OK	OK	INV	OK	ASAN	INV
+avi_idx_trunc32	ASAN	OK	OK	OK	INV	OK	ASAN	INV
+avi_idx_intact	OK	OK	OK	OK	OK	OK	OK	OK
+dash_minloop	ASAN	OK	OK	OK	INV	OK	ASAN	INV
+dash_mainloop	ASAN	OK	OK	OK	INV	OK	ASAN	INV
+dash_valid_mp4	OK	OK	OK	OK	OK	OK	OK	OK
+ps_badseq_a	ASAN	OK	OK	OK	INV	OK	ASAN	INV
+ps_badseq_b	ASAN	OK	OK	OK	INV	OK	ASAN	INV
+ps_valid	OK	OK	OK	OK	OK	OK	OK	OK

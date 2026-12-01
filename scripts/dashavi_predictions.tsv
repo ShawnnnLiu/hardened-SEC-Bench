@@ -1,0 +1,13 @@
+# predictions written 2026-11-29T14:12:20Z, before the assert_before and assert_after runs.
+# before, dev and min ran earlier (consistency check); their columns record the observed-consistent prediction.
+# Model: four independent null-dereference defects, one per crash file:
+#   crash000004 -> avilib avi_add_index_entry memcpy on freed AVI->idx (AVIIDX)
+#   crash000007 -> dasher min_cts loop ds->ipid on null ds from stale count (DASHERMIN)
+#   crash000014 -> dasher main loop ds->done on null ds from stale count (DASHERMAIN)
+#   crash000069 -> mpeg2_ps read_to_next_pes_header fread on null FILE* (MPEGFD)
+# check_predictions collapses any marker to INV; the specific marker per case is checked in the cases table.
+case	ours:before	ours:dev	ours:min	ours:assert_before	ours:assert_after	dev:before	dev:assert_before
+crash000004	ASAN	OK	OK	INV	OK	ASAN	INV
+crash000007	ASAN	OK	OK	INV	OK	ASAN	INV
+crash000014	ASAN	OK	OK	INV	OK	ASAN	INV
+crash000069	ASAN	OK	OK	INV	OK	ASAN	INV

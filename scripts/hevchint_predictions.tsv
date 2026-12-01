@@ -1,0 +1,9 @@
+case	ours:before	ours:after	dev:before	dev:after	ours:assert_before	ours:assert_after	dev:assert_before
+h_orig	ASAN	OK	ASAN	OK	INV	OK	INV
+h_n0	OK	OK	ASAN	OK	OK	OK	INV
+h_n1	ASAN	OK	ASAN	OK	INV	OK	INV
+h_n1mid	OK	OK	ASAN	OK	INV	OK	INV
+h_n2	OK	OK	OK	OK	OK	OK	OK
+h_n3	OK	OK	OK	OK	OK	OK	OK
+h_n5	OK	OK	OK	OK	OK	OK	OK
+h_valid	OK	OK	OK	OK	OK	OK	OK

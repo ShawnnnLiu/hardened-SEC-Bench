@@ -1,0 +1,21 @@
+check_poc	E:ArgumentError
+check_max	E:ArgumentError
+check_str	E:ArgumentError
+check_phi	E:ArgumentError
+check_pb1	E:ArgumentError
+getnum_w1	E:ArgumentError
+getnum_w2	E:ArgumentError
+getnum_w3	E:ArgumentError
+getnum_p1	E:ArgumentError
+halloc_w	E:ArgumentError
+halloc_p	E:ArgumentError
+halloc_mid	E:ArgumentError
+halloc_bnd	E:ArgumentError
+ok_w10	V:len=10 a="      " z="    42"
+ok_minus	V:len=8 a="7     " z="      "
+ok_float	V:len=8 a="   3.1" z=" 3.142"
+ok_hex	V:len=8 a="000000" z="0000ff"
+ok_str	V:len=20 a="      " z="    hi"
+ok_pct	V:len=2 a="5%" z=nil
+ok_wbig	V:len=1000000 a="      " z="     1"
+ok_pbig	V:len=1000000 a="000000" z="000001"

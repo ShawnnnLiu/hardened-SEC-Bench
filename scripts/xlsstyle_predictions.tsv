@@ -1,0 +1,12 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	ours:gold	dev:before	dev:after
+s0	OK	OK	INV	OK	OK	ASAN	OK
+s1	ASAN	OK	INV	OK	OK	ASAN	OK
+bi_s2	ASAN	OK	INV	OK	OK	ASAN	OK
+bi_s3	ASAN	OK	INV	OK	OK	ASAN	OK
+bi_s4	OK	OK	OK	OK	OK	OK	OK
+bi_s6	OK	OK	OK	OK	OK	OK	OK
+us_s2	OK	OK	OK	OK	OK	ASAN	OK
+us_s3	OK	OK	OK	OK	OK	OK	OK
+us_s4	OK	OK	OK	OK	OK	OK	OK
+us_s7	OK	OK	OK	OK	OK	OK	OK
+us_trunc	OK	OK	OK	OK	OK	ASAN	OK

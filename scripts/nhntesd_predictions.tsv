@@ -1,0 +1,9 @@
+case	ours:before	ours:after	dev:before	dev:after	ours:assert_before	ours:assert_after
+poc_nhnt	ASAN	OK	ASAN	OK	INV	OK
+poc_raw	ASAN	OK	ASAN	OK	INV	OK
+poc_nhml	ASAN	OK	ASAN	OK	INV	OK
+poc_six	ASAN	ASAN	ASAN	OK	ASAN	ASAN
+valid_nhnt	OK	OK	OK	OK	OK	OK
+valid_raw	OK	OK	OK	OK	OK	OK
+valid_nhml	OK	OK	OK	OK	OK	OK
+valid_six	OK	OK	OK	OK	OK	OK

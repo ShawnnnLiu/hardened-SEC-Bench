@@ -1,0 +1,17 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc	ASAN	OK	INV	OK	ASAN	OK
+poc_frame0	ASAN	OK	INV	OK	ASAN	OK
+srgb_gray_grad	ASAN	OK	INV	OK	ASAN	OK
+srgb_gray_transp	ASAN	OK	INV	OK	ASAN	OK
+srgb_color_grad	OK	OK	OK	OK	OK	OK
+gray_cs_alpha	OK	OK	OK	OK	OK	OK
+cmyk_alpha	OK	OK	OK	OK	OK	OK
+solid_gray_alpha	OK	OK	OK	OK	OK	OK
+srgb_gray_noalpha	OK	OK	OK	OK	OK	OK
+size_2x2	ASAN	OK	INV	OK	ASAN	OK
+size_8x8	ASAN	OK	INV	OK	ASAN	OK
+size_300	ASAN	OK	INV	OK	ASAN	OK
+type_truecolor	OK	OK	OK	OK	OK	OK
+type_palette	OK	OK	OK	OK	OK	OK
+picon_token	ASAN	OK	INV	OK	ASAN	OK
+xpm_sibling	OK	OK	OK	OK	OK	OK

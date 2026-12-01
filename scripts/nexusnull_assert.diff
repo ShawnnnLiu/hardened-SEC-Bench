@@ -1,0 +1,13 @@
+diff --git a/MagickCore/cache.c b/MagickCore/cache.c
+--- a/MagickCore/cache.c
++++ b/MagickCore/cache.c
+@@ -3184,6 +3184,11 @@
+   assert(id < (int) cache_info->number_threads);
++  if (cache_info->nexus_info == (NexusInfo **) NULL)
++    {
++      (void) fprintf(stderr,"NEXUS-INVARIANT\n");
++      _exit(23);
++    }
+   p=GetVirtualPixelsFromNexus(image,GetPixelCacheVirtualMethod(image),x,y,
+     columns,rows,cache_info->nexus_info[id],exception);
+   return(p);

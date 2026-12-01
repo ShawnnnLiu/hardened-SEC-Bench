@@ -1,0 +1,9 @@
+diff --git a/coders/pattern.c b/coders/pattern.c
+--- a/coders/pattern.c
++++ b/coders/pattern.c
+@@ -977,3 +977,5 @@
+         break;
+       }
++  if (blob == (const void *) NULL)
++    (void) fprintf(stderr,"PATLEAK-INVARIANT\n");
+   if (blob == (const void *) NULL)

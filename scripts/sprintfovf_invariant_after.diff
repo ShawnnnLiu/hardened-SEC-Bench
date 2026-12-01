@@ -1,0 +1,26 @@
+--- a/mrbgems/mruby-sprintf/src/sprintf.c
++++ b/mrbgems/mruby-sprintf/src/sprintf.c
+@@ -8,6 +8,7 @@
+ 
+ #include <limits.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <mruby/string.h>
+ #include <mruby/hash.h>
+@@ -121,6 +122,7 @@
+ #define CHECK(l) do {\
+   while ((l) >= bsiz - blen) {\
+     if (bsiz > MRB_INT_MAX/2) mrb_raise(mrb, E_ARGUMENT_ERROR, "too big specifier"); \
++    if (bsiz > MRB_INT_MAX/2) { fprintf(stderr, "SPRINTF-INVARIANT CHECK bsiz=%lld\n", (long long)bsiz); fflush(stderr); abort(); }\
+     bsiz*=2;\
+   }\
+   mrb_str_resize(mrb, result, bsiz);\
+@@ -203,6 +205,7 @@
+     if (n > MRB_INT_MAX/10) {\
+       mrb_raise(mrb, E_ARGUMENT_ERROR, #val " too big"); \
+     } \
++    if (n > MRB_INT_MAX/10) { fprintf(stderr, "SPRINTF-INVARIANT GETNUM n=%lld\n", (long long)n); fflush(stderr); abort(); }\
+     n = 10 * n + (*p - '0'); \
+   } \
+   if (p >= end) { \

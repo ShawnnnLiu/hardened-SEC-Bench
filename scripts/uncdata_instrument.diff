@@ -1,0 +1,25 @@
+diff --git a/libheif/uncompressed_image.cc b/libheif/uncompressed_image.cc
+index 5218165..86536a0 100644
+--- a/libheif/uncompressed_image.cc
++++ b/libheif/uncompressed_image.cc
+@@ -25,6 +25,8 @@
+ #include <map>
+ #include <iostream>
+ #include <cassert>
++#include <cstdio>
++#include <cstdlib>
+ 
+ #include "libheif/heif.h"
+ #include "uncompressed_image.h"
+@@ -729,6 +731,11 @@ Error UncompressedImageCodec::decode_uncompressed_image(const std::shared_ptr<co
+   uint32_t numTileRows = uncC->get_number_of_tile_rows();
+   uint32_t tile_width = width / numTileColumns;
+   uint32_t tile_height = height / numTileRows;
++  if ((size_t) width * height * get_bytes_per_pixel(uncC) > uncompressed_data.size()) {
++    fprintf(stderr, "UNCDATA-INVARIANT size=%zu needed=%zu\n", uncompressed_data.size(), (size_t) width * height * get_bytes_per_pixel(uncC));
++    fflush(stderr);
++    abort();
++  }
+   if (uncC->get_interleave_type() == interleave_type_component) {
+     // Source is planar
+     // TODO: assumes 8 bits

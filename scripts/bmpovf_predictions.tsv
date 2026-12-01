@@ -1,0 +1,14 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+ovf24	ASAN	OK	INV	OK	ASAN	OK
+ovf8	ASAN	OK	INV	OK	ASAN	OK
+ovf16	ASAN	OK	INV	OK	ASAN	OK
+ovf32	ASAN	OK	INV	OK	ASAN	OK
+ovfrle8	WRONG	OK	INV	OK	ASAN	OK
+ovfrle4	ASAN	OK	INV	OK	OK	OK
+ovfH	OK	OK	INV	OK	OK	OK
+w0	OK	OK	OK	OK	OK	OK
+h0	OK	OK	OK	OK	OK	OK
+v24	OK	OK	OK	OK	OK	OK
+v8	OK	OK	OK	OK	OK	OK
+v32	OK	OK	OK	OK	OK	OK
+v16	OK	OK	OK	OK	OK	OK

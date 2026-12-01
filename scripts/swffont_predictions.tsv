@@ -1,0 +1,17 @@
+case	ours:before	ours:after	ours:gold	ours:assert_before	ours:assert_after	dev:before	dev:after
+font0_c0__dash	ASAN	OK	OK	INV	OK	ASAN	OK
+font0_c0__add	ASAN	OK	OK	INV	OK	ASAN	OK
+font0_c1__dash	ASAN	OK	OK	INV	OK	ASAN	OK
+font0_c1__add	ASAN	OK	OK	INV	OK	ASAN	OK
+font0_c2__dash	OK	OK	OK	OK	OK	OK	OK
+font0_c2__add	OK	OK	OK	OK	OK	OK	OK
+font0_c3__dash	OK	OK	OK	OK	OK	OK	OK
+font0_c3__add	OK	OK	OK	OK	OK	OK	OK
+font0_c4__dash	OK	OK	OK	OK	OK	OK	OK
+font0_c4__add	OK	OK	OK	OK	OK	OK	OK
+font0_c8__dash	OK	OK	OK	OK	OK	OK	OK
+font0_c8__add	OK	OK	OK	OK	OK	OK	OK
+font2_g0__dash	OK	OK	OK	OK	OK	OK	OK
+font2_g0__add	OK	OK	OK	OK	OK	OK	OK
+font2_g1__dash	OK	OK	OK	OK	OK	OK	OK
+font2_g1__add	OK	OK	OK	OK	OK	OK	OK

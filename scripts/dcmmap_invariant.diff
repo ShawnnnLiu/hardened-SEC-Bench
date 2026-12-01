@@ -1,0 +1,23 @@
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@
++            if (redmap != (int *) NULL)
++              (void) fprintf(stderr,"DCMMAP-INVARIANT redmap live at realloc\n");
+             redmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*redmap));
+             if (redmap == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
+@@
++            if (greenmap != (int *) NULL)
++              (void) fprintf(stderr,"DCMMAP-INVARIANT greenmap live at realloc\n");
+             greenmap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*greenmap));
+             if (greenmap == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");
+@@
++            if (bluemap != (int *) NULL)
++              (void) fprintf(stderr,"DCMMAP-INVARIANT bluemap live at realloc\n");
+             bluemap=(int *) AcquireQuantumMemory((size_t) colors,
+               sizeof(*bluemap));
+             if (bluemap == (int *) NULL)
+               ThrowDCMException(ResourceLimitError,"MemoryAllocationFailed");

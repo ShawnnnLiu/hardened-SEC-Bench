@@ -1,0 +1,11 @@
+diff --git a/MagickWand/identify.c b/MagickWand/identify.c
+--- a/MagickWand/identify.c
++++ b/MagickWand/identify.c
+@@ -627,4 +627,7 @@
+       case 'h':
+       {
++        if ((LocaleCompare("help",option+1) == 0) ||
++            (LocaleCompare("-help",option+1) == 0))
++          (void) fprintf(stderr,"IDHELP-INVARIANT help return reached in IdentifyImageCommand argc=%d\n",(int) argc);
+         if ((LocaleCompare("help",option+1) == 0) ||
+             (LocaleCompare("-help",option+1) == 0))

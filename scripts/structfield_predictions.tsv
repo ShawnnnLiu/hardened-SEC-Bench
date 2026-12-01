@@ -1,0 +1,9 @@
+case	ours:before	ours:after	ours:gold	ours:root	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+w_dataerr	ASAN	ASAN	ASAN	OK	INV	INV	ASAN	OK
+w_rank15	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+w_rank16	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+w_rank64	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+w_rank256	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+c_small_rank2	OK	OK	OK	OK	OK	OK	OK	OK
+c_small_rank14	OK	OK	OK	OK	OK	OK	OK	OK

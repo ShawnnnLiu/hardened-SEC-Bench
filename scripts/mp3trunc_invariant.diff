@@ -1,0 +1,12 @@
+diff --git a/src/filters/reframe_mp3.c b/src/filters/reframe_mp3.c
+index 096e0ce..022ebb4 100644
+--- a/src/filters/reframe_mp3.c
++++ b/src/filters/reframe_mp3.c
+@@ -674,6 +674,7 @@ GF_Err mp3_dmx_process(GF_Filter *filter)
+ 			}
+ 			dst_pck = gf_filter_pck_new_alloc(ctx->opid, size, &output);
+ 			if (!dst_pck) break;
++			if (bytes_skipped + size > remain) { fprintf(stderr, "MPSKIP-INVARIANT bytes_skipped=%u size=%u remain=%u\n", bytes_skipped, size, remain); fflush(stderr); exit(86); }
+ 			memcpy(output, sync, size);
+ 
+ 			gf_filter_pck_set_cts(dst_pck, ctx->cts);

@@ -1,0 +1,23 @@
+diff --git a/src/jv.c b/src/jv.c
+index 6ca1e1d..dd0f3d6 100644
+--- a/src/jv.c
++++ b/src/jv.c
+@@ -636,12 +636,17 @@ static const char* jvp_literal_number_literal(jv n) {
+ 
+   if (plit->literal_data == NULL) {
+     int len = jvp_dec_number_ptr(n)->digits + 14;
+-    plit->literal_data = jv_mem_alloc(len);
++    plit->literal_data = jv_mem_alloc(len + 64) /* JVNUM measure */;
+ 
+     // Preserve the actual precision as we have parsed it
+     // don't do decNumberTrim(pdec);
+ 
+     decNumberToString(pdec, plit->literal_data);
++    if ((int)strlen(plit->literal_data) + 1 > len) {
++      fprintf(stderr, "JVNUM-INVARIANT need=%d alloc=%d\n", (int)strlen(plit->literal_data) + 1, len);
++      fflush(stderr);
++      abort();
++    }
+   }
+ 
+   return plit->literal_data;

@@ -1,0 +1,29 @@
+# Predictions for imagemagick.cve-2022-1115 (topic prefix tiftile_).
+# Model "ours": the tile buffer in ReadTIFFImage/ReadTileMethod must hold
+# every ImportQuantumPixels read, whose per-row size is
+# columns_remaining*(GetQuantumExtent/columns + quantum_info->pad); the
+# buffer is sized only from the native TIFFTileRowSize/TIFFTileSize, which
+# use bits_per_sample=1 while the import reads at quantum depth 16, so the
+# buffer overflows whenever need>extent. before: base extent. after:
+# developer 4* extent. root: the GetQuantumExtent-based extent (safe for
+# all). assertb/asserta/assertr: the TILE-INVARIANT marker fires iff
+# off+need>extent on the base / developer / root build.
+# Model "dev": the developer commit message is only the issue URL
+# (#4974); the developer model is "the tile buffer is about 4x too small",
+# so 4* resolves every overflow and predicts OK after the patch for all.
+# Provenance (BRIEF point 4): ours:before, ours:after, ours:root were
+# written after those runs (a consistency check against the observed case
+# logs); the c01 leftover (overflow after 4*, a 1244-byte region) was
+# predicted before c01 was run. ours:assertb, ours:asserta, ours:assertr
+# were written before the marker builds were run (pre-registration).
+case	ours:before	ours:after	ours:root	ours:assertb	ours:asserta	ours:assertr	dev:before	dev:after
+c00_poc	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+c01_tilelen1	ASAN	ASAN	OK	INV	INV	OK	ASAN	OK
+c02_tilelen3	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+c03_tilelen4	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+c04_tilelen1_w300	ASAN	ASAN	OK	INV	INV	OK	ASAN	OK
+c05_w300_tilelen2	OK	OK	OK	OK	OK	OK	OK	OK
+c06_tilelen1_spp40	ASAN	ASAN	OK	INV	INV	OK	ASAN	OK
+c07_spp4	OK	OK	OK	OK	OK	OK	OK	OK
+c08_benign_tiled	OK	OK	OK	OK	OK	OK	OK	OK
+c09_benign_tiled16	OK	OK	OK	OK	OK	OK	OK	OK

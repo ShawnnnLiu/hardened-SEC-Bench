@@ -1,0 +1,15 @@
+diff --git a/md4c/md4c.c b/md4c/md4c.c
+index 1b75c3c..3342786 100644
+--- a/md4c/md4c.c
++++ b/md4c/md4c.c
+@@ -2102,6 +2102,10 @@ md_is_link_reference_definition_helper(
+                 &label_contents_beg, &label_contents_end))
+         return FALSE;
+     label_is_multiline = (label_contents_line_index != line_index);
++    if(label_contents_line_index < 0) {
++        fprintf(stderr, "LINKLABEL-INVARIANT beg_line_index=%d\n", label_contents_line_index);
++        fflush(stderr); abort();
++    }
+ 
+     /* Colon. */
+     if(off >= lines[line_index].end  ||  CH(off) != _T(':'))

@@ -1,0 +1,15 @@
+diff --git a/src/media_tools/mpegts.c b/src/media_tools/mpegts.c
+--- a/src/media_tools/mpegts.c
++++ b/src/media_tools/mpegts.c
+@@ -949,6 +949,11 @@ static void gf_m2ts_process_tdt_tot(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *tdt
+ 	/*UTC_time - see annex C of DVB-SI ETSI EN 300468*/
+ /* decodes an Modified Julian Date (MJD) into a Co-ordinated Universal Time (UTC)
+ See annex C of DVB-SI ETSI EN 300468 */
++	if (data_size < 5) {
++		fprintf(stderr, "TDTTOT-INVARIANT data_size=%u too small for UTC read\n", data_size);
++		fflush(stderr);
++		_exit(86);
++	}
+ 	date = data[0]*256 + data[1];
+ 	yp = (u32)((date - 15078.2)/365.25);
+ 	mp = (u32)((date - 14956.1 - (u32)(yp * 365.25))/30.6001);

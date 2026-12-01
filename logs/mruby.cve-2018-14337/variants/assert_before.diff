@@ -1,0 +1,28 @@
+diff --git a/mrbgems/mruby-sprintf/src/sprintf.c b/mrbgems/mruby-sprintf/src/sprintf.c
+index 7eea1a1..a87d74f 100644
+--- a/mrbgems/mruby-sprintf/src/sprintf.c
++++ b/mrbgems/mruby-sprintf/src/sprintf.c
+@@ -8,6 +8,7 @@
+ 
+ #include <limits.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <mruby/string.h>
+ #include <mruby/hash.h>
+@@ -121,6 +122,7 @@ mrb_fix2binstr(mrb_state *mrb, mrb_value x, int base)
+ #define CHECK(l) do {\
+ /*  int cr = ENC_CODERANGE(result);*/\
+   while ((l) >= bsiz - blen) {\
++    if (bsiz > MRB_INT_MAX/2) { fprintf(stderr, "SPRINTF-INVARIANT CHECK bsiz=%lld\n", (long long)bsiz); fflush(stderr); abort(); }\
+     bsiz*=2;\
+     if (bsiz < 0) mrb_raise(mrb, E_ARGUMENT_ERROR, "too big specifier"); \
+   }\
+@@ -202,6 +204,7 @@ check_name_arg(mrb_state *mrb, int posarg, const char *name, mrb_int len)
+ 
+ #define GETNUM(n, val) \
+   for (; p < end && ISDIGIT(*p); p++) {\
++    if (n > MRB_INT_MAX/10) { fprintf(stderr, "SPRINTF-INVARIANT GETNUM n=%lld\n", (long long)n); fflush(stderr); abort(); }\
+     mrb_int next_n = 10 * n + (*p - '0'); \
+     if (next_n / 10 != n) {\
+       mrb_raise(mrb, E_ARGUMENT_ERROR, #val " too big"); \

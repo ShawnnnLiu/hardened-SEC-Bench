@@ -1,0 +1,9 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+mc_rc0	ASAN	OK	INV	OK	ASAN	OK
+mc_rc1	OK	OK	OK	OK	OK	OK
+mc_rc2	OK	OK	OK	OK	OK	OK
+mc_bigsu	OK	OK	OK	OK	OK	OK
+dc_rc0	OK	OK	OK	OK	ASAN	OK
+dc_rc1	OK	OK	OK	OK	OK	OK
+sc0_rc1	OK	OK	OK	OK	ASAN	OK
+poc	ASAN	OK	INV	OK	ASAN	OK

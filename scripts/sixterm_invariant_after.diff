@@ -1,0 +1,20 @@
+diff --git a/coders/sixel.c b/coders/sixel.c
+--- a/coders/sixel.c
++++ b/coders/sixel.c
+@@ -1021,6 +1021,16 @@
+   if (sixel_buffer == (char *) NULL)
+     ThrowReaderException(ResourceLimitError,"MemoryAllocationFailed");
+   sixel_buffer[length]='\0';
++  {
++    size_t sixterm_i, sixterm_n;
++    sixterm_n=(size_t) length+MagickPathExtent;
++    for (sixterm_i=0; sixterm_i < sixterm_n; sixterm_i++)
++      if (sixel_buffer[sixterm_i] == '\0')
++        break;
++    if (sixterm_i == sixterm_n)
++      (void) fprintf(stderr,
++        "SIXTERM-INVARIANT no NUL in %lu bytes\n",(unsigned long) sixterm_n);
++  }
+   /*
+     Decode SIXEL
+   */

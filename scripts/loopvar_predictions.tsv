@@ -1,0 +1,12 @@
+case	ours:before	ours:dev	ours:min	ours:root	ours:assert_uaf_before	ours:assert_uaf_dev	ours:assert_depth_dev	ours:assert_depth_root	dev:before	dev:dev	dev:assert_depth_dev
+err_after_ident	OK	OK	OK	OK	OK	OK	INV	OK	OK	OK	OK
+err_before_colon	OK	OK	OK	OK	OK	OK	INV	OK	OK	OK	OK
+err_double	OK	OK	OK	OK	OK	OK	INV	OK	OK	OK	OK
+err_for_of_after_colon	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+err_for_of_before_colon	OK	OK	OK	OK	OK	OK	INV	OK	OK	OK	OK
+err_nested_before_colon	ASAN	OK	OK	OK	INV	OK	INV	OK	ASAN	OK	OK
+poc	ASAN	OK	OK	OK	INV	OK	OK	OK	ASAN	OK	OK
+valid_for_in	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+valid_for_of	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+valid_nested_for	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+valid_simple	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK

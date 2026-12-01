@@ -1,0 +1,31 @@
+a_0	[]
+a_1	[1]
+a_2	[1, 2]
+a_3	[1, 2, 3]
+a_5	5
+a_19	19
+a_20	20
+a_21	21
+a_30	30
+af_1	[1]
+af_2	[1, 2]
+s_0	""
+s_5	"hello"
+s_22	22
+s_23	23
+s_24	24
+s_30	30
+s_100	100
+sf_short	"hi"
+sf_long	100
+ss_short	"aaa"
+ss_mid	30
+c_clone	Class
+c_to_s	String
+c_to_s_clone	String
+exc_inst	boom
+o_obj	K
+o_hash	{1=>2, 3=>4}
+o_hash_empty	{}
+o_range	[1, 2, 3, 4, 5]
+poc	*

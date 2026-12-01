@@ -1,0 +1,15 @@
+case	dev:before	dev:after	ours:before	ours:after	ours:assert_before	ours:assert_after	ours:root
+tp_tpsot000	OK	OK	OK	OK	OK	OK	OK
+tp_tpsot001	ASAN	OK	ASAN	OK	INV	OK	OK
+tp_tpsot002	ASAN	OK	ASAN	OK	INV	OK	OK
+tp_tpsot010	ASAN	OK	ASAN	OK	INV	OK	OK
+tp_tpsot239	ASAN	OK	ASAN	OK	INV	OK	OK
+tp_tpsot255	ASAN	OK	ASAN	OK	INV	OK	OK
+tn2_tpsot000	OK	OK	OK	OK	OK	OK	OK
+tn2_tpsot001	OK	OK	OK	OK	OK	OK	OK
+tn2_tpsot002	OK	OK	OK	OK	OK	OK	OK
+tn2_tpsot005	OK	OK	OK	OK	OK	OK	OK
+tn4_tpsot003	OK	OK	OK	OK	OK	OK	OK
+tn4_tpsot004	OK	OK	OK	OK	OK	OK	OK
+tn4_tpsot255	OK	OK	OK	OK	OK	OK	OK
+craft_sod_a	ASAN	OK	ASAN	ASAN	INV	INV	OK

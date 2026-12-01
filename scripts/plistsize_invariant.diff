@@ -1,0 +1,13 @@
+--- a/tools/plistutil.c
++++ b/tools/plistutil.c
+@@ -133,5 +133,10 @@
+     read_size = fread(plist_entire, sizeof(char), filestats.st_size, iplist);
+     fclose(iplist);
+
++    if ((long)(filestats.st_size + 1) < 8) {
++        fprintf(stderr, "PLISTUTIL-MEMCMP-INVARIANT st_size=%ld bufsz=%ld need=8\n",
++                (long)filestats.st_size, (long)(filestats.st_size + 1));
++        __builtin_abort();
++    }
+     // convert from binary to xml or vice-versa
+     if (memcmp(plist_entire, "bplist00", 8) == 0)

@@ -1,0 +1,11 @@
+case	ours:before	ours:after	ours:gold	ours:min	ours:assert_before	ours:assert_after	dev:before
+poc	ASAN	OK	OK	OK	INV	OK	ASAN
+ovf_min	ASAN	OK	OK	OK	INV	OK	ASAN
+ovf_fc	ASAN	OK	OK	OK	INV	OK	ASAN
+ovf_fe	ASAN	OK	OK	OK	INV	OK	ASAN
+bnd_f8	OK	OK	OK	OK	OK	OK	OK
+valid0	OK	OK	OK	OK	OK	OK	OK
+valid5	OK	OK	OK	OK	OK	OK	OK
+valid8	OK	OK	OK	OK	OK	OK	OK
+valid16	OK	OK	OK	OK	OK	OK	OK
+valid64	OK	OK	OK	OK	OK	OK	OK

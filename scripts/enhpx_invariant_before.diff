@@ -1,0 +1,25 @@
+diff --git a/MagickCore/enhance.c b/MagickCore/enhance.c
+--- a/MagickCore/enhance.c
++++ b/MagickCore/enhance.c
+@@ -1900,6 +1900,21 @@ MagickExport Image *EnhanceImage(const Image *image,ExceptionInfo *exception)
+   progress=0;
+   image_view=AcquireVirtualCacheView(image,exception);
+   enhance_view=AcquireAuthenticCacheView(enhance_image,exception);
++  {
++    /* enhpx assertion (imagemagick.cve-2019-13298): the pixel q written in
++       the loop belongs to enhance_image, so the maximum channel offset the
++       write uses (via the image passed to SetPixelViaPixelInfo, here the
++       base `image`) must be < GetPixelChannels(enhance_image). */
++    ssize_t enhpx_maxoff=image->channel_map[RedPixelChannel].offset;
++    if (image->channel_map[GreenPixelChannel].offset > enhpx_maxoff) enhpx_maxoff=image->channel_map[GreenPixelChannel].offset;
++    if (image->channel_map[BluePixelChannel].offset > enhpx_maxoff) enhpx_maxoff=image->channel_map[BluePixelChannel].offset;
++    if ((image->channel_map[BlackPixelChannel].traits != UndefinedPixelTrait) && (image->channel_map[BlackPixelChannel].offset > enhpx_maxoff)) enhpx_maxoff=image->channel_map[BlackPixelChannel].offset;
++    if ((image->channel_map[AlphaPixelChannel].traits != UndefinedPixelTrait) && (image->channel_map[AlphaPixelChannel].offset > enhpx_maxoff)) enhpx_maxoff=image->channel_map[AlphaPixelChannel].offset;
++    if (enhpx_maxoff >= (ssize_t) GetPixelChannels(enhance_image)) {
++      (void) fprintf(stderr,"ENHPX-INVARIANT maxoff=%ld dst_channels=%ld src_channels=%ld\n",(long) enhpx_maxoff,(long) GetPixelChannels(enhance_image),(long) GetPixelChannels(image));
++      (void) fflush(stderr);
++    }
++  }
+ #if defined(MAGICKCORE_OPENMP_SUPPORT)
+   #pragma omp parallel for schedule(static) shared(progress,status) \
+     magick_number_threads(image,enhance_image,image->rows,1)

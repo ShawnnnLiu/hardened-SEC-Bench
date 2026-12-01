@@ -1,0 +1,11 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc	ASAN	OK	INV	OK	ASAN	OK
+poc_m	ASAN	ASAN	INV	ASAN	ASAN	OK
+valid_example_2007	OK	OK	OK	OK	OK	OK
+valid_example_2010	OK	OK	OK	OK	OK	OK
+valid_example_2013	OK	OK	OK	OK	OK	OK
+valid_example_2018	OK	OK	OK	OK	OK	OK
+validm_example_2007	ASAN	ASAN	ASAN	ASAN	OK	OK
+validm_example_2010	ASAN	ASAN	ASAN	ASAN	OK	OK
+validm_example_2013	ASAN	ASAN	ASAN	ASAN	OK	OK
+validm_example_2018	ASAN	ASAN	ASAN	ASAN	OK	OK

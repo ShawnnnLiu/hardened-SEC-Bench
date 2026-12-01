@@ -1,0 +1,16 @@
+case	ours:before	ours:after	ours:gold	ours:min	ours:assert_before	ours:assert_after	dev:before	dev:after
+ind_sig0	OK	OK	OK	OK	OK	OK	OK	OK
+ind_sig1	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+ind_sig2	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+ind_sig100	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+ind_sig8927	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+ind_sigmax	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+ind_t3_sig2	OK	OK	OK	OK	OK	OK	OK	OK
+ind_t3_sig3	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tbl_t0	OK	OK	OK	OK	OK	OK	OK	OK
+tbl_t1	OK	OK	OK	OK	OK	OK	OK	OK
+tbl_t100	OK	OK	OK	OK	OK	OK	OK	OK
+dir_f0	OK	OK	OK	OK	OK	OK	OK	OK
+dir_f1	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+dir_f100	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+dir_fmax	ASAN	OK	OK	OK	INV	OK	ASAN	OK

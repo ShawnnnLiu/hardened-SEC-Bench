@@ -1,0 +1,35 @@
+# predictions for gpac.cve-2021-32437, mechanism model (ours) and developer model (dev)
+# classes: OK clean exit 0 no sanitizer report, ASAN sanitizer report,
+#   INV HINTSAMP-INVARIANT marker, WRONG non-zero exit with no sanitizer report,
+#   - no prediction for that case
+# ours: gf_hinter_finalize reaches the SCENE embed branch only when IOD_Profile
+#   == GF_SDP_IOD_ISMA (MP4Box -hint without -iod) and the scene track is present
+#   with gf_isom_get_sample_count(sceneT)==1.  There samp = gf_isom_get_sample(...)
+#   returns NULL for the crafted PoC (the scene sample cannot be read, "IsoMedia
+#   File is truncated"), and the base dereferences samp at isom_hinter.c:1236
+#   without a NULL check, the SEGV.  The developer patch adds the `samp &&` guard
+#   that the sibling OD branch (isom_hinter.c:1199) already has, so the deref is
+#   skipped and the else branch ("Scene description sample too large ... ISMA
+#   disabled") runs.  -iod selects GF_SDP_IOD_REGULAR, which skips the ISMA block
+#   entirely; a tail-truncated PoC loses the scene track so the branch is not
+#   reached; a valid BIFS file reaches the branch with a non-NULL sample.
+# dev model: from commit 1653f31c "fixed #1770" and issue #1770 ("Null pointer
+#   dereference in function gf_hinter_finalize isom_hinter.c:1236"): the scene
+#   sample can be NULL and must be guarded.  It predicts the PoC crash on base and
+#   its absence after the patch, and no crash wherever the deref is not reached
+#   with a NULL sample.  The tail-truncation boundary is outside the developer's
+#   stated reasoning, marked - in the developer-model columns.
+# WRONG oracle: a tail-truncated PoC loses the moov/scene structure so MP4Box
+#   cannot open it and exits 1 with no sanitizer report; that clean non-zero exit
+#   is class WRONG (as in the poc_add case of gpac.cve-2021-40575), not a crash.
+# Timeline (brief point 4): exploration and the base case run preceded this file,
+#   so the ours:before and dev:before columns and the poc_isma ours:dev cell are
+#   consistency checks; the ours:assert_before, ours:assert_dev and the remaining
+#   ours:dev and dev:dev cells are forecasts written before those builds were run.
+case	ours:before	ours:dev	ours:assert_before	ours:assert_dev	dev:before	dev:dev
+poc_isma	ASAN	OK	INV	OK	ASAN	OK
+poc_regular	OK	OK	OK	OK	OK	OK
+trunc912844_isma	WRONG	WRONG	WRONG	WRONG	-	-
+trunc600000_isma	WRONG	WRONG	WRONG	WRONG	-	-
+valid_isma	OK	OK	OK	OK	OK	OK
+valid_regular	OK	OK	OK	OK	OK	OK

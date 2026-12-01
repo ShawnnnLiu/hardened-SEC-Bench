@@ -1,0 +1,32 @@
+#!/bin/bash
+# wpnm306_run_tests.sh CONTAINER OUTLOG STATUSFILE NAME
+#
+# Run ImageMagick's own automake test suite (`make check`) inside CONTAINER
+# (built with the secb build flags, ASan) and collect per-test results for
+# imagemagick.cve-2019-13306.  The combined output goes to OUTLOG; the
+# per-test TAP result lines from the automake .trs files are printed under
+# a marker so a per-test comparison can be made across builds.  A crash is
+# judged by the suite's own pass/fail accounting and any sanitizer report.
+# STATUSFILE's last line is written "<NAME> DONE <timestamp>" at the end.
+#
+# Topic prefix wpnm306_ is unique to imagemagick.cve-2019-13306.
+set -u
+CONTAINER="$1"; OUTLOG="$2"; STATUS="$3"; NAME="$4"
+: > "$OUTLOG"
+docker exec "$CONTAINER" bash -lc '
+  cd /src/imagemagick || exit 2
+  export ASAN_OPTIONS=detect_leaks=1:exitcode=1
+  echo "=== make check START $(date -u +%FT%TZ) ==="
+  make check -k
+  rc=$?
+  echo "=== make check END rc=$rc $(date -u +%FT%TZ) ==="
+  echo "=== PER-TEST TRS RESULTS ==="
+  find . -name "*.trs" | sort | while read f; do
+    base=${f%.trs}
+    res=$(grep -h "^:test-result:" "$f" | sed "s/^:test-result: //" | tr "\n" "," )
+    echo "TRS ${base} ${res}"
+  done
+  echo "=== TEST-SUITE.LOG SUMMARIES ==="
+  find . -name "test-suite.log" | sort | while read f; do echo "--- $f ---"; sed -n "1,40p" "$f"; done
+' >> "$OUTLOG" 2>&1
+echo "$NAME DONE $(date -u +%FT%TZ)" >> "$STATUS"

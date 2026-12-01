@@ -1,0 +1,16 @@
+case	ours:before	ours:after	ours:gold	ours:root	ours:assert_before	ours:assert_after	ours:assert_gold	ours:assert_root	issue:after	issue:gold
+p3_poc	ASAN	OK	OK	OK	INV	OK	OK	OK	OK	OK
+p3_logo	ASAN	OK	OK	OK	INV	OK	OK	OK	OK	OK
+p3_wizard	ASAN	OK	OK	OK	INV	OK	OK	OK	OK	OK
+p3_rose	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+p3_tiny	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+p2_crafted	ASAN	OK	ASAN	OK	INV	OK	INV	OK	ASAN	ASAN
+p2_logo	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+p2_rose	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+p2_tiny	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+p1_1024	ASAN	ASAN	ASAN	OK	INV	INV	INV	OK	ASAN	ASAN
+p1_1023	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+p1_logo1200	ASAN	ASAN	ASAN	OK	INV	INV	INV	OK	ASAN	ASAN
+p1_logo	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+raw6_logo	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+raw5_logo	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK

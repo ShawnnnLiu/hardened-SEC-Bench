@@ -1,0 +1,9 @@
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3269,6 +3269,8 @@
+         else
+           if ((quantum != 0) && (length != 0))
+             {
++              if (length > GetBlobSize(image))
++                (void) fprintf(stderr,"DCMLEAK-INVARIANT stream_info_live=%d\n",stream_info != (DCMStreamInfo *) NULL);
+               if (length > GetBlobSize(image))

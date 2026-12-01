@@ -1,0 +1,26 @@
+diff --git a/src/mms/iso_acse/acse.c b/src/mms/iso_acse/acse.c
+index ca0e7ee1a7..c48c4a8742 100644
+--- a/src/mms/iso_acse/acse.c
++++ b/src/mms/iso_acse/acse.c
+@@ -22,6 +22,8 @@
+  */
+
+ #include "libiec61850_platform_includes.h"
++#include <stdio.h>
++#include <stdlib.h>
+ #include "acse.h"
+ #include "ber_encoder.h"
+ #include "ber_decode.h"
+@@ -420,6 +422,12 @@ AcseConnection_parseMessage(AcseConnection* self, ByteBuffer* message)
+     AcseIndication indication = ACSE_ERROR;
+
+     uint8_t* buffer = message->buffer;
++
++    if (buffer == NULL) {
++        fprintf(stderr, "NULLPAYLOAD-INVARIANT\n");
++        fflush(stderr);
++        abort();
++    }
+
+     int messageSize = message->size;
+

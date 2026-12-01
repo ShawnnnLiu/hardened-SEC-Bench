@@ -1,0 +1,8 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc	ASAN	OK	INV	OK	ASAN	OK
+over057	ASAN	OK	INV	OK	ASAN	OK
+over013	OK	OK	INV	OK	ASAN	OK
+fit000	OK	OK	OK	OK	OK	OK
+resync	OK	OK	OK	OK	OK	OK
+noskip	OK	OK	OK	OK	OK	OK
+valid	OK	OK	OK	OK	OK	OK

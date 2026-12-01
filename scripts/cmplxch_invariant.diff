@@ -1,0 +1,17 @@
+diff --git a/MagickCore/fourier.c b/MagickCore/fourier.c
+--- a/MagickCore/fourier.c
++++ b/MagickCore/fourier.c
+@@ -267,3 +267,12 @@
+       {
++        if (i >= (ssize_t) MagickMin(MagickMin(MagickMin(
++          Ar_image->number_channels,Ai_image->number_channels),MagickMin(
++          Br_image->number_channels,Bi_image->number_channels)),MagickMin(
++          Cr_image->number_channels,Ci_image->number_channels)))
++          {
++            (void) fprintf(stderr,"COMPLEXCH-INVARIANT\n");
++            (void) fflush(stderr);
++            exit(86);
++          }
+         switch (op)
+         {
+           case AddComplexOperator:

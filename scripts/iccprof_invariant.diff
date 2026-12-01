@@ -1,0 +1,21 @@
+diff --git a/src/tiffimage.cpp b/src/tiffimage.cpp
+index f20c69e..2c39ec0 100644
+--- a/src/tiffimage.cpp
++++ b/src/tiffimage.cpp
+@@ -1,4 +1,6 @@
+ // ***************************************************************** -*- C++ -*-
++#include <cstdio>
++#include <cstdlib>
+ /*
+  * Copyright (C) 2004-2017 Andreas Huggel <ahuggel@gmx.net>
+  *
+@@ -200,7 +202,9 @@ namespace Exiv2 {
+         Exiv2::ExifKey            key("Exif.Image.InterColorProfile");
+         Exiv2::ExifData::iterator pos   = exifData_.findKey(key);
+         if ( pos != exifData_.end()  ) {
++            std::fprintf(stderr, "ICCALLOC-ENTER count=%ld typeSize=%ld size=%ld\n", (long)pos->count(), (long)pos->typeSize(), (long)pos->size()); std::fflush(stderr);
+             iccProfile_.alloc(pos->count());
++            if (iccProfile_.size_ < pos->size()) { std::fprintf(stderr, "ICCALLOC-INVARIANT alloc=%ld need=%ld\n", (long)iccProfile_.size_, (long)pos->size()); std::fflush(stderr); std::abort(); }
+             pos->copy(iccProfile_.pData_,bo);
+         }
+ 

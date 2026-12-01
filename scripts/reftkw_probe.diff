@@ -1,0 +1,36 @@
+diff --git a/src/filters/mux_isom.c b/src/filters/mux_isom.c
+index 4044ef11fc..1111111111 100644
+--- a/src/filters/mux_isom.c
++++ b/src/filters/mux_isom.c
+@@ -24,6 +24,7 @@
+  */
+
+ #include <gpac/filters.h>
++#include <unistd.h> /* REFTKW-INVARIANT: _exit */
+ #include <gpac/constants.h>
+ #include <gpac/internal/isomedia_dev.h>
+ #include <gpac/internal/media_dev.h>
+@@ -3990,6 +3991,10 @@ static GF_Err mp4_mux_configure_pid(GF_Filter *filter, GF_FilterPid *pid, Bool i
+ 		TrackWriter *tkw = gf_filter_pid_get_udta(pid);
+ 		if (tkw) {
+ 			gf_list_del_item(ctx->tracks, tkw);
++			if (ctx->ref_tkw == tkw) {
++				ctx->ref_tkw = gf_list_get(ctx->tracks, 0);
++				if (!ctx->ref_tkw) { fprintf(stderr, "REFTKW-REASSIGN-NULL last ref track removed, ref_tkw set NULL\n"); fflush(stderr); }
++			}
+ 			gf_free(tkw);
+ 		}
+ 		//removing last pid
+@@ -6629,6 +6634,12 @@ static GF_Err mp4_mux_process_fragmented(GF_MP4MuxCtx *ctx)
+ 		Bool is_eos = (count == nb_eos) ? GF_TRUE : GF_FALSE;
+ 		u32 ref_timescale;
+ 		Bool flush_refs = ctx->dash_mode ? GF_FALSE : GF_TRUE;
++		if (ctx->ref_tkw && gf_list_find(ctx->tracks, ctx->ref_tkw) < 0) {
++			fprintf(stderr, "REFTKW-INVARIANT dangling ref_tkw not in tracks list\n"); fflush(stderr); _exit(87);
++		}
++		if (!ctx->ref_tkw) {
++			fprintf(stderr, "REFTKW-INVARIANT null ref_tkw at read site\n"); fflush(stderr); _exit(88);
++		}
+ 		u64 next_ref_ts = ctx->ref_tkw->next_seg_cts;
+ 		if (is_eos)
+ 			next_ref_ts = ctx->ref_tkw->cts_next;

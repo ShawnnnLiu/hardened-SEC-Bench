@@ -1,0 +1,15 @@
+case	ours:before	ours:gold	ours:root	ours:assert_base	ours:assert_gold	ours:assert_root	dev:assert_base	dev:assert_gold
+valid_n1	OK	OK	OK	OK	OK	OK	OK	OK
+valid_n2	OK	OK	OK	OK	OK	OK	OK	OK
+foundok_n0	OK	OK	OK	OK	OK	OK	OK	OK
+foundok_n1	OK	OK	OK	OK	OK	OK	OK	OK
+foundoob_n2	ASAN	OK	OK	INV	OK	OK	INV	OK
+foundoob_n3	-	OK	OK	INV	OK	OK	INV	OK
+foundoob_n10	-	OK	OK	INV	OK	OK	INV	OK
+countok_n0	OK	OK	OK	OK	OK	OK	OK	OK
+countok_n1	OK	OK	OK	OK	OK	OK	OK	OK
+countoob_n2	-	-	OK	INV	INV	OK	OK	OK
+countoob_n3	-	-	OK	INV	INV	OK	OK	OK
+countoob_n10	-	-	OK	INV	INV	OK	OK	OK
+stackassert_n1	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG
+stackassert_n2	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG	WRONG

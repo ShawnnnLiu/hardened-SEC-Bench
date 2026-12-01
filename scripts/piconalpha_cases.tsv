@@ -1,0 +1,31 @@
+# Generated cases for imagemagick.cve-2022-0284 (heap over-read in WritePICONImage).
+# name<TAB>magick-argument-string (must create its own /tmp output; run by
+# scripts/piconalpha_run_cases.sh). The writer WritePICONImage is the PICON
+# encoder; the over-read is GetPixelAlpha(image,q) reading a picon pixel q
+# whose stride is GetPixelChannels(picon). It fires when the source has an
+# alpha channel and image's alpha offset is >= GetPixelChannels(picon),
+# which happens when the source is stored as 3-channel sRGB (alpha offset 3)
+# but its content is grayscale, so picon becomes a 2-channel grayscale
+# colormap. detect_leaks is off; a case is ASAN on a heap-buffer-overflow.
+#
+# poc family: the dataset PoC and its first frame.
+poc	convert /testcase/magick_heap_bof/poc.tiff /tmp/pa_out_poc.picon
+poc_frame0	convert /testcase/magick_heap_bof/poc.tiff[0] /tmp/pa_out_poc_frame0.picon
+# src family: source channel layout varied (all 120x90 unless noted).
+srgb_gray_grad	-size 120x90 gradient:black-white -alpha set /tmp/pa_out_srgb_gray_grad.picon
+srgb_gray_transp	-size 120x90 gradient:black-white -alpha set -channel A -evaluate set 50% +channel /tmp/pa_out_srgb_gray_transp.picon
+srgb_color_grad	-size 120x90 gradient:red-blue -alpha set /tmp/pa_out_srgb_color_grad.picon
+gray_cs_alpha	-size 120x90 gradient:black-white -colorspace Gray -alpha set /tmp/pa_out_gray_cs_alpha.picon
+cmyk_alpha	-size 120x90 gradient:red-blue -colorspace CMYK -alpha set /tmp/pa_out_cmyk_alpha.picon
+solid_gray_alpha	-size 120x90 xc:gray50 -alpha set /tmp/pa_out_solid_gray_alpha.picon
+srgb_gray_noalpha	-size 120x90 gradient:black-white -alpha off /tmp/pa_out_srgb_gray_noalpha.picon
+# size family: the crashing sRGB-gray-with-alpha shape at neighbouring sizes.
+size_2x2	-size 2x2 gradient:black-white -alpha set /tmp/pa_out_size_2x2.picon
+size_8x8	-size 8x8 gradient:black-white -alpha set /tmp/pa_out_size_8x8.picon
+size_300	-size 300x300 gradient:black-white -alpha set /tmp/pa_out_size_300.picon
+# type family: force picon storage class / type away from grayscale colormap.
+type_truecolor	-size 120x90 gradient:black-white -alpha set -type TrueColor /tmp/pa_out_type_truecolor.picon
+type_palette	-size 120x90 gradient:black-white -alpha set -type Palette /tmp/pa_out_type_palette.picon
+# caller/format family: the only encoder caller is PICON; XPM is a different writer.
+picon_token	-size 120x90 gradient:black-white -alpha set picon:/tmp/pa_out_picon_token.picon
+xpm_sibling	-size 120x90 gradient:black-white -alpha set /tmp/pa_out_xpm_sibling.xpm

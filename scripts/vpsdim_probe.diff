@@ -1,0 +1,12 @@
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+index 8a37040..348fa2b 100644
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -7719,6 +7719,7 @@ static Bool hevc_parse_vps_extension(HEVC_VPS *vps, GF_BitStream *bs)
+ 	if (num_scalability_types >= 16) {
+ 		num_scalability_types = 16;
+ 	}
++	fprintf(stderr, "VPS-DIM nst=%u split=%u pos=%llu\n", (unsigned)num_scalability_types, (unsigned)splitting_flag, (unsigned long long)gf_bs_get_position(bs));
+ 	dimension_id_len[0] = 0;
+ 	if (num_scalability_types) {
+ 		for (i = 0; i < (num_scalability_types - splitting_flag); i++) {

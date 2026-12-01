@@ -1,0 +1,11 @@
+case	ours:before	ours:after	ours:gold	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc	ASAN	OK	OK	INV	OK	ASAN	OK
+nmp_empty	ASAN	OK	OK	INV	OK	ASAN	OK
+nmp_callingsel	ASAN	OK	OK	INV	OK	ASAN	OK
+nmp_calledsel	ASAN	OK	OK	INV	OK	ASAN	OK
+nmp_unknown	ASAN	OK	OK	INV	OK	ASAN	OK
+nmp_pcdlist	ASAN	OK	OK	INV	OK	ASAN	OK
+nmp_userdata_no_a0	OK	OK	OK	OK	OK	OK	OK
+nmp_emptyuserdata	OK	OK	OK	OK	OK	OK	OK
+nmp_truncated	OK	OK	OK	OK	OK	ASAN	OK
+valid_connect	OK	OK	WRONG	OK	OK	OK	OK

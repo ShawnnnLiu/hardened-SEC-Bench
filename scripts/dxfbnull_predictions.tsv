@@ -1,0 +1,5 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	ours:gold	ours:min	ours:noVPORT	ours:noLTYPE	ours:noLAYER	ours:noSTYLE	ours:noVIEW	ours:noUCS	ours:noAPPID	ours:noDIMSTYLE	dev:before	dev:after
+poc1	ASAN	OK	INV	OK	OK	OK	OK	OK	ASAN	OK	OK	OK	OK	OK	ASAN	OK
+poc2	ASAN	OK	INV	OK	OK	OK	OK	OK	OK	ASAN	OK	OK	OK	OK	ASAN	OK
+poc3	ASAN	OK	INV	OK	OK	OK	OK	ASAN	OK	OK	OK	OK	OK	OK	ASAN	OK
+poc4	ASAN	OK	INV	OK	OK	OK	OK	OK	OK	OK	ASAN	OK	OK	OK	ASAN	OK

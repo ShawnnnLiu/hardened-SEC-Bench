@@ -1,0 +1,21 @@
+# Predictions for gpac.cve-2023-4758, written 2026-11-29T15:34:59Z before any case run.
+# Columns: <model>:<variant>. Classes: OK (no over-read), ASAN (memory-safety
+# over-read), INV (AVIHDR-INVARIANT marker fired). Leak detection is off in the
+# case runner, so the hdrl_data leak does not appear here.
+# ours: the over-read invariant (a read from hdrl_data must stay within hdrl_len);
+#   the reported failure is the attacker-size/count mechanism at three sites (strf
+#   bih.bi_size, video indx count, audio indx count) fixed by the developer patch;
+#   the fixed-size/offset reads in sibling branches (strh copy, first 40-byte bih
+#   copy) are a different mechanism the developer patch does not touch.
+# devmodel: the developer's model from commit "fixed #2573" and the huntr report:
+#   the over-read is fixed by bounding the reported sites, and the fix resolves the
+#   over-read; it does not anticipate the sibling fixed-size over-reads.
+case	ours:before	ours:dev	ours:assert_before	ours:assert_dev	devmodel:before	devmodel:dev
+poc_bih	ASAN	OK	INV	OK	ASAN	OK
+bih_fit	OK	OK	OK	OK	OK	OK
+bih_edge_over	ASAN	OK	INV	OK	ASAN	OK
+bih_edge_fit	OK	OK	OK	OK	OK	OK
+vindx_big	ASAN	OK	INV	OK	ASAN	OK
+aindx_big	ASAN	OK	INV	OK	ASAN	OK
+strh_trunc	ASAN	ASAN	ASAN	ASAN	ASAN	OK
+bihfirst_trunc	ASAN	ASAN	ASAN	ASAN	ASAN	OK

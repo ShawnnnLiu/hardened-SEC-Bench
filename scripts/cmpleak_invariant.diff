@@ -1,0 +1,9 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -3867,3 +3867,5 @@
+           image=RemoveFirstImageFromList(&_images);
+           reconstruct_image=RemoveFirstImageFromList(&_images);
++          if ((image != (Image *) NULL) && (reconstruct_image == (Image *) NULL))
++            (void) fprintf(stderr,"CMPLEAK-INVARIANT\n");
+           /* FUTURE - produce Exception, rather than silent fail */

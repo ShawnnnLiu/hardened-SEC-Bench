@@ -1,0 +1,4 @@
+case	ours:before	ours:after	ours:min	ours:assert_before	ours:assert_after	dev:before	dev:after
+simple_server	ASAN	OK	OK	INV	OK	ASAN	OK
+valid_control	OK	OK	OK	OK	OK	OK	OK
+no_server	OK	OK	OK	OK	OK	OK	OK

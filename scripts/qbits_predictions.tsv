@@ -1,0 +1,13 @@
+case	ours:before	ours:dev	ours:gold	ours:root	ours:assert_before	ours:assert_dev	ours:assert_root	dev:dev
+c_poc	ASAN	OK	OK	OK	INV	OK	OK	OK
+c_norm_1	OK	OK	OK	OK	OK	OK	OK	OK
+c_norm_8	OK	OK	OK	OK	OK	OK	OK	OK
+c_norm_31	OK	OK	OK	OK	OK	OK	OK	OK
+c_norm_32	ASAN	ASAN	ASAN	OK	INV	INV	OK	OK
+c_norm_33	OK	OK	OK	OK	OK	OK	OK	OK
+c_norm_big	OK	OK	OK	OK	OK	OK	OK	OK
+c_rot_1	OK	OK	OK	OK	OK	OK	OK	OK
+c_rot_8	OK	OK	OK	OK	OK	OK	OK	OK
+c_rot_31	OK	OK	OK	OK	OK	OK	OK	OK
+c_rot_32	ASAN	ASAN	ASAN	OK	INV	INV	OK	OK
+c_rot_33	OK	OK	OK	OK	OK	OK	OK	OK

@@ -1,0 +1,25 @@
+chan_srgb_srgb	'(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' -complex multiply null:
+chan_srgb_gray	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex multiply null:
+chan_gray_srgb	'(' magick:logo -colorspace Gray -alpha off ')' '(' magick:logo -alpha off ')' -complex multiply null:
+chan_srgba_srgb	'(' magick:logo -alpha on ')' '(' magick:logo -alpha off ')' -complex multiply null:
+chan_srgb_srgba	'(' magick:logo -alpha off ')' '(' magick:logo -alpha on ')' -complex multiply null:
+chan_cmyk_gray	'(' magick:logo -colorspace CMYK -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex multiply null:
+chan_gray_gray	'(' magick:logo -colorspace Gray -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex multiply null:
+chan_srgba_gray	'(' magick:logo -alpha on ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex multiply null:
+chan_cmyka_srgb	'(' magick:logo -colorspace CMYK -alpha on ')' '(' magick:logo -alpha off ')' -complex multiply null:
+op_add	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex add null:
+op_subtract	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex subtract null:
+op_multiply	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex multiply null:
+op_divide	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex divide null:
+op_conjugate	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex conjugate null:
+op_realimaginary	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex realimaginary null:
+op_magnitudephase	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex magnitudephase null:
+count_4img_Bgray	'(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex multiply null:
+count_4img_allsrgb	'(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' -complex multiply null:
+count_4img_Agray	'(' magick:logo -colorspace Gray -alpha off ')' '(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' -complex multiply null:
+count_3img_mid_gray	'(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' '(' magick:logo -alpha off ')' -complex multiply null:
+route_convert_srgb_gray	convert '(' magick:logo -alpha off ')' '(' magick:logo -colorspace Gray -alpha off ')' -complex multiply null:
+route_convert_allsrgb	convert '(' magick:logo -alpha off ')' '(' magick:logo -alpha off ')' -complex multiply null:
+ctl_single_srgb	'(' magick:logo -alpha off ')' -complex multiply null:
+ctl_cmyk_cmyk	'(' magick:logo -colorspace CMYK -alpha off ')' '(' magick:logo -colorspace CMYK -alpha off ')' -complex multiply null:
+ctl_srgba_srgba	'(' magick:logo -alpha on ')' '(' magick:logo -alpha on ')' -complex multiply null:

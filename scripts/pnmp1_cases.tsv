@@ -1,0 +1,14 @@
+width_n1	-size 1x1 xc:white -threshold 50% -compress None pbm:c_width_n1.pbm
+width_n500	-size 500x1 xc:white -threshold 50% -compress None pbm:c_width_n500.pbm
+width_n1023	-size 1023x1 xc:white -threshold 50% -compress None pbm:c_width_n1023.pbm
+width_n1024	-size 1024x1 xc:white -threshold 50% -compress None pbm:c_width_n1024.pbm
+width_n1500	-size 1500x1 xc:white -threshold 50% -compress None pbm:c_width_n1500.pbm
+width_n2046	-size 2046x1 xc:white -threshold 50% -compress None pbm:c_width_n2046.pbm
+width_n2047	-size 2047x1 xc:white -threshold 50% -compress None pbm:c_width_n2047.pbm
+width_n2048	-size 2048x1 xc:white -threshold 50% -compress None pbm:c_width_n2048.pbm
+width_n4096	-size 4096x1 xc:white -threshold 50% -compress None pbm:c_width_n4096.pbm
+width_n8192	-size 8192x1 xc:white -threshold 50% -compress None pbm:c_width_n8192.pbm
+poc_n0	-seed 0 -render ( magick:rose -sample 846x913^+16+22 -white-threshold 112 ) -compress None -adjoin tmp_poc_output
+siblingpgm_n20000	-size 20000x1 xc:gray50 -compress None pgm:c_pgm.pgm
+siblingppm_n20000	-size 20000x1 xc:red -compress None ppm:c_ppm.ppm
+tall_n5000	-size 10x5000 xc:white -threshold 50% -compress None pbm:c_tall.pbm

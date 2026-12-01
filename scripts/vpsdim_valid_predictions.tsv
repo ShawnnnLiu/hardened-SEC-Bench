@@ -1,0 +1,7 @@
+case	mech:before_ctrl	mech:dev_ctrl	mech:assert_before_ctrl	mech:assert_dev_ctrl
+shvc_info	OK	OK	OK	OK
+shvc_dash	OK	OK	OK	OK
+hockeymatch_info	OK	OK	OK	OK
+hockeymatch_dash	OK	OK	OK	OK
+counter_info	OK	OK	OK	OK
+counter_dash	OK	OK	OK	OK

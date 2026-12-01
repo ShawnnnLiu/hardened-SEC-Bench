@@ -1,0 +1,32 @@
+diff --git a/src/lib/libdwarf/dwarf_form.c b/src/lib/libdwarf/dwarf_form.c
+index 8e8e230..8b8060a 100644
+--- a/src/lib/libdwarf/dwarf_form.c
++++ b/src/lib/libdwarf/dwarf_form.c
+@@ -32,6 +32,8 @@
+ #include <config.h>
+ 
+ #include <string.h>  /* memcpy() memset() */
++#include <stdio.h>   /* REFSIG-INVARIANT instrumentation */
++#include <stdlib.h>  /* abort() */
+ 
+ #if defined(_WIN32) && defined(HAVE_STDAFX_H)
+ #include "stdafx.h"
+@@ -837,6 +839,18 @@ dwarf_global_formref_b(Dwarf_Attribute attr,
+         Dwarf_Bool t_is_info = TRUE;
+         Dwarf_Unsigned t_offset = 0;
+ 
++        {   /* REFSIG-INVARIANT instrumentation (right before the read) */
++            long sig8_dist = (long)(section_end -
++                (Dwarf_Byte_Ptr)attr->ar_debug_ptr);
++            fprintf(stderr,"REFSIG-PROBE dist=%ld size=%ld\n",
++                sig8_dist,(long)sizeof(Dwarf_Sig8));
++            fflush(stderr);
++            if ((attr->ar_debug_ptr + sizeof(Dwarf_Sig8)) > section_end) {
++                fprintf(stderr,"REFSIG-INVARIANT read past section end\n");
++                fflush(stderr);
++                abort();
++            }
++        }
+         memcpy(&sig8,attr->ar_debug_ptr,sizeof(Dwarf_Sig8));
+         res = find_sig8_target_as_global_offset(attr,
+             &sig8,&t_is_info,&t_offset,error);

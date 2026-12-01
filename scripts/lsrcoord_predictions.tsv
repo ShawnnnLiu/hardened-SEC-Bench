@@ -1,0 +1,25 @@
+# gpac.cve-2022-2454 LASeR coordinate shift-underflow case predictions.
+# Written from the established mechanism before the lsrcoord_cases.sh harness run.
+# Invariant: at the shift val >> (nb_bits-1) in lsr_translate_coords, nb_bits >= 1.
+# Faulty state: a 5-bit coordinate-width field (codec->coord_bits, or a local
+# nb_bits/nb_dx in a point sequence) decoded as 0, so nb_bits-1 wraps to
+# 0xFFFFFFFF and the shift exponent is out of range (CWE-190, UBSan).
+# Classes: OK (no sanitizer report), ASAN (a sanitizer report: here a UBSan
+# runtime error), INV (the LSRCOORD-INVARIANT marker fired). "-" = no prediction.
+# Columns ours:* are this record's model; dev:* is the developer's model from
+# commit "fixed #2213" and issue #2213, which addresses lsr_translate_coords only.
+# cb<N> are crafted scenes with coord_bits=N (N=0 faulty, N>=1 valid); mx_cb0 is
+# a transform-matrix scene with coord_bits=0 that reaches the sibling function
+# lsr_translate_scale (the residual the developer patch does not fix).
+case	ours:before	ours:dev	ours:root	ours:assert_before	ours:assert_dev	dev:before	dev:dev
+poc_bt	ASAN	OK	OK	INV	OK	ASAN	OK
+poc_xmt	ASAN	OK	OK	INV	OK	ASAN	OK
+poc_x3d	ASAN	OK	OK	INV	OK	ASAN	OK
+poc_lsr	ASAN	OK	OK	INV	OK	ASAN	OK
+cb0_bt	ASAN	OK	OK	INV	OK	ASAN	OK
+cb1_bt	OK	OK	OK	OK	OK	OK	OK
+cb2_bt	OK	OK	OK	OK	OK	OK	OK
+cb12_bt	OK	OK	OK	OK	OK	OK	OK
+cb31_bt	OK	OK	OK	OK	OK	OK	OK
+mx_cb0_bt	ASAN	ASAN	OK	-	-	ASAN	OK
+mx_cb12_bt	OK	OK	OK	OK	OK	OK	OK

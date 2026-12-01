@@ -1,0 +1,16 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	ours:gold	dev:before	dev:after
+ctrl_n0	OK	OK	OK	OK	OK	OK	OK
+ctrl_n1	OK	OK	OK	OK	OK	OK	OK
+dxbig_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+dxneg_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+dybig_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+dyneg_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+lxbig_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+lxneg_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+lybig_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+lyneg_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+dxp1_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+dyp1_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+lxp1_n0	OK	OK	INV	OK	OK	ASAN	OK
+lyp1_n0	ASAN	OK	INV	OK	OK	ASAN	OK
+poc_n0	ASAN	OK	INV	OK	OK	ASAN	OK

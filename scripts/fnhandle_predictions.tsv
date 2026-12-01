@@ -1,0 +1,10 @@
+case	ours:before	ours:after	ours:min	ours:gold	ours:assert_before	ours:assert_after	dev:before
+poc	ASAN	OK	OK	OK	INV	OK	ASAN
+c_valid1	OK	OK	OK	OK	OK	OK	OK
+c_valid3	OK	OK	OK	OK	OK	OK	OK
+c_zerodim	OK	OK	OK	OK	OK	OK	OK
+c_overflow0	OK	OK	OK	OK	OK	OK	ASAN
+c_overflow_big	ASAN	OK	OK	OK	INV	OK	ASAN
+c_wrap1024	OK	OK	OK	OK	OK	OK	ASAN
+c_wrap262144	OK	OK	OK	OK	OK	OK	ASAN
+c_big_noovf	OK	OK	OK	OK	OK	OK	OK

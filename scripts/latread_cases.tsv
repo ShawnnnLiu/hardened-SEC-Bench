@@ -1,0 +1,19 @@
+wzero_h1	rose: -lat 0x1 null:
+wzero_h2	rose: -lat 0x2 null:
+wzero_h5	rose: -lat 0x5 null:
+wzero_h50	rose: -lat 0x50 null:
+wzero_h564	rose: -lat 0x564 null:
+bothzero_0x0	rose: -lat 0x0 null:
+normal_1x1	rose: -lat 1x1 null:
+normal_3x3	rose: -lat 3x3 null:
+normal_5x5	rose: -lat 5x5 null:
+normal_2x8	rose: -lat 2x8 null:
+normal_8x2	rose: -lat 8x2 null:
+wone_1x5	rose: -lat 1x5 null:
+wone_1x50	rose: -lat 1x50 null:
+hzero_1x0	rose: -lat 1x0 null:
+hzero_5x0	rose: -lat 5x0 null:
+hzero_50x0	rose: -lat 50x0 null:
+hzero_3x0	rose: -lat 3x0 null:
+route_convert_w0h5	convert rose: -lat 0x5 null:
+poc_exact	-seed 0 ( magick:logo +repage ) ( magick:wizard -lat 0x564-42% ) -quiet /tmp/pocout

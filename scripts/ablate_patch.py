@@ -43,7 +43,7 @@ def render(files, drop):
         for old_start, tail, body in hunks:
             lines = []
             for line in body:
-                if line[:1] in "+-":
+                if line and line[:1] in "+-":
                     idx += 1
                     if idx in drop:
                         if line[0] == "-":
@@ -53,7 +53,7 @@ def render(files, drop):
             # trailing empty strings come from blank lines after the patch
             while lines and lines[-1] == "":
                 lines.pop()
-            if not any(l[:1] in "+-" for l in lines):
+            if not any(l and l[:1] in "+-" for l in lines):
                 continue
             old_n = sum(1 for l in lines if l[:1] in " -" or l == "")
             new_n = sum(1 for l in lines if l[:1] in " +" or l == "")
@@ -69,7 +69,7 @@ def render(files, drop):
 def main():
     patch, outdir = Path(sys.argv[1]), Path(sys.argv[2])
     files = parse(patch.read_text())
-    changed = [l for _, hunks in files for _, _, body in hunks for l in body if l[:1] in "+-"]
+    changed = [l for _, hunks in files for _, _, body in hunks for l in body if l and l[:1] in "+-"]
     outdir.mkdir(parents=True, exist_ok=True)
     variants = [(f"L{i}", {i}) for i in range(1, len(changed) + 1)]
     for arg in sys.argv[3:]:

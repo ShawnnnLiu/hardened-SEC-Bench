@@ -1,0 +1,19 @@
+--- a/MagickCore/composite.c
++++ b/MagickCore/composite.c
+@@ -663,7 +663,14 @@
+             if (source_traits == UndefinedPixelTrait)
+               continue;
+             if (traits != UndefinedPixelTrait)
+-              SetPixelChannel(image,channel,p[i],q);
++              {
++                if (i >= (ssize_t) GetPixelChannels(source_image))
++                  {
++                    (void) fprintf(stderr,"COMPCHAN-INVARIANT i=%ld src=%lu dst=%lu\n",(long) i,(unsigned long) GetPixelChannels(source_image),(unsigned long) GetPixelChannels(image));
++                    (void) fflush(stderr);
++                    _exit(123);
++                  }
++                SetPixelChannel(image,channel,p[i],q);
++              }
+             else
+               if (channel == AlphaPixelChannel)
+                 SetPixelChannel(image,channel,OpaqueAlpha,q);

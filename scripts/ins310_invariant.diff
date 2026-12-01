@@ -1,0 +1,10 @@
+diff --git a/MagickWand/operation.c b/MagickWand/operation.c
+--- a/MagickWand/operation.c
++++ b/MagickWand/operation.c
+@@ -4169,2 +4169,5 @@ WandPrivate MagickBooleanType CLIListOperatorImages(MagickCLI *cli_wand,
+           else
+             {
++               if ((insert_image != (Image *) NULL) &&
++                   (GetImageFromList(_images,index-1) == (Image *) NULL))
++                 (void) fprintf(stderr,"IMLEAK-INVARIANT insert index=%ld detached-image-not-freed\n",(long) index);
+                index_image=GetImageFromList(_images,index-1);

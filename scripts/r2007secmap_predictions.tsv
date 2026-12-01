@@ -1,0 +1,12 @@
+case	ours:before	ours:devfull	ours:min	ours:hunkB	ours:root	ours:assert_before	ours:assert_after	dev:before	dev:devfull	dev:min	dev:hunkB
+example_2000.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+example_2004.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+example_2007.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+example_2010.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+example_2013.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+example_2018.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+example_r13.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+example_r14.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+sample_2000.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+sample_2018.dwg	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK	OK
+tests_64205	ASAN	OK	OK	ASAN	OK	INV	OK	ASAN	OK	OK	OK

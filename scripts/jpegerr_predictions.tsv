@@ -1,0 +1,9 @@
+case	ours:before	ours:after	ours:gold	ours:min	ours:assert_before	ours:assert_after	dev:before	dev:after
+app_trunc	OK	OK	OK	OK	OK	OK	OK	OK
+com_trunc	OK	OK	OK	OK	OK	OK	OK	OK
+icc_complete	OK	OK	OK	OK	OK	OK	OK	OK
+icc_notag	OK	OK	OK	OK	OK	OK	OK	OK
+icc_tiny	OK	OK	OK	OK	OK	OK	OK	OK
+icc_trunc	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+icc_trunc_small	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+iptc_trunc	OK	OK	OK	OK	OK	OK	OK	OK

@@ -1,0 +1,10 @@
+case	ours:before	ours:after	ours:min	ours:gold	ours:assert_before	ours:assert_after	dev:before
+poc	ASAN	OK	OK	OK	INV	OK	ASAN
+dt1	OK	OK	OK	OK	OK	OK	OK
+dt18	OK	OK	OK	OK	OK	OK	OK
+dt22	OK	OK	OK	OK	OK	OK	OK
+dt23	ASAN	OK	OK	OK	INV	OK	ASAN
+dt24	ASAN	OK	OK	OK	INV	OK	ASAN
+dt25	OK	OK	OK	OK	OK	OK	ASAN
+dt100	OK	OK	OK	OK	OK	OK	ASAN
+dt255	OK	OK	OK	OK	OK	OK	ASAN

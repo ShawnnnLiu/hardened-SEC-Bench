@@ -1,0 +1,15 @@
+case	ours:before	ours:after	ours:root	ours:assert_before	ours:assert_after	ours:assert_root	dev:before	dev:after
+poc	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+rgba_c	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+rgb_c	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+gray16_c	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+grayalpha_c	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+gray8_c	ASAN	ASAN	OK	INV	INV	OK	ASAN	OK
+gray4_c	ASAN	ASAN	OK	INV	INV	OK	ASAN	OK
+palette_c	ASAN	ASAN	OK	INV	INV	OK	ASAN	OK
+gray8_early	ASAN	ASAN	OK	INV	INV	OK	ASAN	OK
+rgba_early	ASAN	OK	OK	INV	OK	OK	ASAN	OK
+gray8_hdr	OK	OK	OK	OK	OK	OK	OK	OK
+rgba_hdr	OK	OK	OK	OK	OK	OK	OK	OK
+valid_rgba	OK	OK	OK	OK	OK	OK	OK	OK
+valid_gray8	OK	OK	OK	OK	OK	OK	OK	OK

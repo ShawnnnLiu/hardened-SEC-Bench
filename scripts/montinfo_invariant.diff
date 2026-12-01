@@ -1,0 +1,19 @@
+diff --git a/MagickWand/montage.c b/MagickWand/montage.c
+--- a/MagickWand/montage.c
++++ b/MagickWand/montage.c
+@@ -277,5 +277,7 @@
+   (void) ThrowMagickException(exception,GetMagickModule(),asperity,tag,"`%s'", \
+     option); \
+   DestroyMontage(); \
++  if (montage_info != (MontageInfo *) NULL) \
++    (void) fprintf(stderr,"MONTINFO-INVARIANT\n"); \
+   return(MagickFalse); \
+ }
+@@ -284,5 +284,7 @@
+   (void) ThrowMagickException(exception,GetMagickModule(),OptionError, \
+     "InvalidArgument","'%s': %s",option,argument); \
+   DestroyMontage(); \
++  if (montage_info != (MontageInfo *) NULL) \
++    (void) fprintf(stderr,"MONTINFO-INVARIANT\n"); \
+   return(MagickFalse); \
+ }

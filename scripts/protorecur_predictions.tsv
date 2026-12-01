@@ -1,0 +1,5 @@
+case	ours:before	ours:after	ours:root	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc_selfloop	ASAN	OK	OK	INV	OK	ASAN	OK
+legit	OK	OK	OK	OK	OK	OK	OK
+chain_over	OK	OK	OK	INV	INV	OK	OK
+chain_deep	ASAN	ASAN	OK	INV	INV	OK	OK

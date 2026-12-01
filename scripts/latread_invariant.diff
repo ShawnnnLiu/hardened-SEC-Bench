@@ -1,0 +1,13 @@
+--- a/MagickCore/threshold.c
++++ b/MagickCore/threshold.c
+@@ -222,7 +222,12 @@
+   */
+   status=MagickTrue;
++  if ((width == 0) || (height == 0))
++    {
++      (void) fprintf(stderr,"LATREAD-INVARIANT\n");
++      return(threshold_image);
++    }
+   progress=0;
+   number_pixels=(MagickSizeType) width*height;
+   image_view=AcquireVirtualCacheView(image,exception);

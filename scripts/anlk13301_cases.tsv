@@ -1,0 +1,20 @@
+annotate_word	-size	60x40	xc:white	-annotate	0	Hello	/tmp/o.miff
+annotate_char	-size	60x40	xc:white	-annotate	0	A	/tmp/o.miff
+annotate_multi	-size	60x40	xc:white	-annotate	0	line1\nline2\nline3	/tmp/o.miff
+annotate_empty	-size	60x40	xc:white	-annotate	0		/tmp/o.miff
+caption_word	-size	80x40	-background	white	-fill	black	caption:Hello	/tmp/o.miff
+caption_phrase	-size	120x40	-background	white	-fill	black	caption:Hello there world	/tmp/o.miff
+caption_empty	-size	80x40	-background	white	-fill	black	caption:	/tmp/o.miff
+montage_label	montage	-label	Lab	xc:red	xc:green	/tmp/o.miff
+montage_label1	montage	-label	L	xc:red	/tmp/o.miff
+montage_nolabel	montage	+label	xc:red	xc:green	/tmp/o.miff
+preview_spiff	magick:logo	-preview	Spiff	/tmp/o.miff
+preview_blur	magick:logo	-preview	Blur	/tmp/o.miff
+preview_solar	magick:logo	-preview	Solarize	/tmp/o.miff
+preview_gamma	magick:logo	-preview	Gamma	/tmp/o.miff
+preview_poc	-black-point-compensation	-weight	63	(	magick:logo	-normalize	-resize	892%-38-49	)	(	magick:wizard	-preview	Spiff	-solarize	35%	-cycle	813	)	(	magick:granite	-preview	Blur	-colors	109	)	-crop	333x497	-print	/tmp/o.miff
+draw_text	-size	60x40	xc:white	-draw	text 2,20 'Hi'	/tmp/o.miff
+ctl_resize	magick:logo	-resize	50%	/tmp/o.miff
+ctl_negate	-size	60x40	xc:white	-negate	/tmp/o.miff
+ctl_border	-size	60x40	xc:white	-bordercolor	black	-border	2	/tmp/o.miff
+ctl_blur	magick:logo	-blur	0x1	/tmp/o.miff

@@ -1,0 +1,15 @@
+case	ours:before	ours:after	ours:gold	ours:root	ours:assert_before	ours:assert_after	ours:assert_root	dev:before	dev:after
+poc	ASAN	OK	OK	OK	INV	OK	OK	ASAN	OK
+r2007_example	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2007_line	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2007_circle	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2007_text	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2007_arc	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2007_point	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2007_spline	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2010_example	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2013_example	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+r2018_example	OK	OK	WRONG	OK	OK	OK	OK	OK	OK
+other_2004	OK	OK	OK	OK	OK	OK	OK	OK	OK
+other_2000	OK	OK	OK	OK	OK	OK	OK	OK	OK
+other_r14	OK	OK	OK	OK	OK	OK	OK	OK	OK

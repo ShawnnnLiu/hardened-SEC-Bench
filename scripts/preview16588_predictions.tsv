@@ -1,0 +1,17 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after	ours:gold
+ctl_n1	OK	OK	OK	OK	OK	OK	OK
+ctl_n2	OK	OK	OK	OK	OK	OK	OK
+ctl_n3	OK	OK	OK	OK	OK	OK	OK
+ctl_n4	OK	OK	OK	OK	OK	OK	OK
+ctl_n5	OK	OK	OK	OK	OK	OK	OK
+ctl_n6	OK	OK	OK	OK	OK	OK	OK
+ctl_n7	OK	OK	OK	OK	OK	OK	OK
+fx_n1	ASAN	OK	INV	OK	ASAN	OK	OK
+fx_n2	ASAN	OK	INV	OK	ASAN	OK	OK
+fy_n1	ASAN	OK	INV	OK	ASAN	OK	OK
+fy_n2	ASAN	OK	INV	OK	ASAN	OK	OK
+fy_n3	ASAN	OK	INV	OK	ASAN	OK	OK
+fy_n4	ASAN	OK	INV	OK	ASAN	OK	OK
+both_n1	ASAN	OK	INV	OK	ASAN	OK	OK
+both_n2	ASAN	OK	INV	OK	ASAN	OK	OK
+both_n3	ASAN	OK	INV	OK	ASAN	OK	OK

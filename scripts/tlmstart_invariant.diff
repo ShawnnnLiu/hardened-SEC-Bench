@@ -1,0 +1,36 @@
+diff --git a/src/lib/openjp2/j2k.c b/src/lib/openjp2/j2k.c
+index 7dc389f..10be6e4 100644
+--- a/src/lib/openjp2/j2k.c
++++ b/src/lib/openjp2/j2k.c
+@@ -41,6 +41,9 @@
+  * POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
++/* TLMSTART_ASSERT_HEADER */
++#include <stdio.h>
++#include <stdlib.h>
+ #include "opj_includes.h"
+ 
+ /** @defgroup J2K J2K - JPEG-2000 codestream reader/writer */
+@@ -5082,6 +5085,10 @@ static OPJ_BOOL opj_j2k_read_sod(opj_j2k_t *p_j2k,
+ 
+         OPJ_UINT32 l_current_tile_part =
+             l_cstr_index->tile_index[p_j2k->m_current_tile_number].current_tpsno;
++        if ((l_cstr_index->tile_index[p_j2k->m_current_tile_number]).tp_index && l_current_tile_part >= (l_cstr_index->tile_index[p_j2k->m_current_tile_number]).current_nb_tps) {
++            fprintf(stderr, "TLMSTART-INVARIANT read_sod current_tpsno=%u current_nb_tps=%u nb_tps=%u\n", l_current_tile_part, (l_cstr_index->tile_index[p_j2k->m_current_tile_number]).current_nb_tps, (l_cstr_index->tile_index[p_j2k->m_current_tile_number]).nb_tps);
++            fflush(stderr); abort();
++        }
+         l_cstr_index->tile_index[p_j2k->m_current_tile_number].tp_index[l_current_tile_part].end_header
+             =
+                 l_current_pos;
+@@ -8457,6 +8464,10 @@ static OPJ_BOOL opj_j2k_add_tlmarker(OPJ_UINT32 tileno,
+         OPJ_UINT32 l_current_tile_part = cstr_index->tile_index[tileno].current_tpsno;
+ 
+         if (cstr_index->tile_index[tileno].tp_index) {
++        if ((cstr_index->tile_index[tileno]).tp_index && l_current_tile_part >= (cstr_index->tile_index[tileno]).current_nb_tps) {
++            fprintf(stderr, "TLMSTART-INVARIANT add_tlmarker current_tpsno=%u current_nb_tps=%u nb_tps=%u\n", l_current_tile_part, (cstr_index->tile_index[tileno]).current_nb_tps, (cstr_index->tile_index[tileno]).nb_tps);
++            fflush(stderr); abort();
++        }
+             cstr_index->tile_index[tileno].tp_index[l_current_tile_part].start_pos = pos;
+         }
+ 

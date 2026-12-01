@@ -1,0 +1,44 @@
+--- a/src/md4c.c
++++ b/src/md4c.c
+@@ -322,6 +322,25 @@
+     #define md_strchr strchr
+ #endif
+ 
++/* md4c.cve-2021-30027 bounds-invariant instrument (not for release).
++ * The line analysis must never read ctx->text[off] with off >= ctx->size.
++ * CH(off) is redefined to abort with a fixed marker when that happens
++ * during md_analyze_line (and the helpers it calls, e.g.
++ * md_is_container_mark). Gated by md_in_analyze_line so the inline
++ * phase is not affected. */
++static int md_in_analyze_line = 0;
++static const CHAR* md_ch_bounds_check(MD_CTX* ctx, OFF off) {
++    if(md_in_analyze_line  &&  off >= ctx->size) {
++        fprintf(stderr, "BOUNDS-INVARIANT off=%u size=%u\n",
++                (unsigned)off, (unsigned)ctx->size);
++        fflush(stderr);
++        abort();
++    }
++    return &ctx->text[off];
++}
++#undef CH
++#define CH(off)  (*md_ch_bounds_check(ctx, (off)))
++
+ 
+ /* Case insensitive check of string equality. */
+ static inline int
+@@ -2250,6 +2269,7 @@
+     ret = (def != NULL);
+ 
+ abort:
++    md_in_analyze_line = 0;
+     return ret;
+ }
+ 
+@@ -5706,6 +5726,7 @@
+     OFF off = beg;
+     OFF hr_killer = 0;
+     int ret = 0;
++    md_in_analyze_line = 1;
+ 
+     line->indent = md_line_indentation(ctx, total_indent, off, &off);
+     total_indent += line->indent;

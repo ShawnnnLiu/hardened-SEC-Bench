@@ -1,0 +1,24 @@
+# libdwarf.cve-2022-34299 case predictions, written 2026-11-29 before the probe run.
+# Model "ours": the DW_FORM_ref_sig8 branch of dwarf_global_formref_b reads 8
+#   bytes at attr->ar_debug_ptr with no section_end check (every sibling form
+#   branch uses READ_UNALIGNED_CK).  dwarf_attrlist guarantees ar_debug_ptr+1 is
+#   in-section, and the pre-existing CU-length guard rejects a CU whose end
+#   exceeds the section.  So the 8-byte read executes only when the last CU
+#   length L is in {269,270} (attr accepted, CU accepted); then the read runs
+#   past section_end and past the physical buffer -> base ASAN, instrument INV.
+#   The developer patch reports DW_DLE_REF_SIG8_NOT_HANDLED before the read -> OK.
+# Model "dev": the developer's symptom-level claim ("code failed to check if
+#   reading a sig8 would run off the end of the section"), with no model of the
+#   attrlist +1 guard or the CU-length guard; encoded as base crash whenever the
+#   sig8 logical distance dist=L-268 < 8 (L < 276).  After the fix: all OK.
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	ours:min	dev:before	dev:after
+poc_L270	ASAN	OK	INV	OK	OK	ASAN	OK
+L269	ASAN	OK	INV	OK	OK	ASAN	OK
+L268	OK	OK	OK	OK	OK	ASAN	OK
+L266	OK	OK	OK	OK	OK	ASAN	OK
+L260	OK	OK	OK	OK	OK	ASAN	OK
+L240	OK	OK	OK	OK	OK	ASAN	OK
+L271	OK	OK	OK	OK	OK	ASAN	OK
+L274	OK	OK	OK	OK	OK	ASAN	OK
+L278	OK	OK	OK	OK	OK	OK	OK
+L400	OK	OK	OK	OK	OK	OK	OK

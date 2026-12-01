@@ -1,0 +1,15 @@
+case	ours:before	ours:after	ours:min	ours:gold	ours:assert_before	ours:assert_after	dev:before	dev:after
+tdt_size0	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tdt_size1	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tdt_size2	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tdt_size3	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tdt_size4	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tdt_size5	OK	OK	OK	OK	OK	OK	OK	OK
+tdt_size6	OK	OK	OK	OK	OK	OK	OK	OK
+tot_size0	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tot_size1	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tot_size2	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tot_size3	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tot_size4	ASAN	OK	OK	OK	INV	OK	ASAN	OK
+tot_size5	OK	OK	OK	OK	OK	OK	OK	OK
+tot_size6	OK	OK	OK	OK	OK	OK	OK	OK

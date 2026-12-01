@@ -1,0 +1,16 @@
+case	ours:drop_indirect	ours:drop_direct	ours:drop_both_returncall	ours:drop_decompiler
+ind_sig0	OK	OK	OK	OK
+ind_sig1	ASAN	OK	ASAN	OK
+ind_sig2	ASAN	OK	ASAN	OK
+ind_sig100	ASAN	OK	ASAN	OK
+ind_sig8927	ASAN	OK	ASAN	OK
+ind_sigmax	ASAN	OK	ASAN	OK
+ind_t3_sig2	OK	OK	OK	OK
+ind_t3_sig3	ASAN	OK	ASAN	OK
+tbl_t0	OK	OK	OK	OK
+tbl_t1	OK	OK	OK	OK
+tbl_t100	OK	OK	OK	OK
+dir_f0	OK	OK	OK	OK
+dir_f1	OK	ASAN	ASAN	OK
+dir_f100	OK	ASAN	ASAN	OK
+dir_fmax	OK	ASAN	ASAN	OK

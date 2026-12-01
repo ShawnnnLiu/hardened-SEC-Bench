@@ -1,0 +1,12 @@
+case	ours:before	ours:dev	ours:gold	ours:root	ours:assert_base	ours:assert_dev	ours:assert_gold	dev:before	dev:dev
+valid_true	OK	OK	OK	OK	OK	OK	OK	OK	OK
+valid_for_in	OK	OK	OK	OK	OK	OK	OK	OK	OK
+valid_for_of	OK	OK	OK	OK	OK	OK	OK	OK	OK
+valid_nested	OK	OK	OK	OK	OK	OK	OK	OK	OK
+poc	ASAN	ASAN	OK	OK	INV	INV	OK	ASAN	OK
+err_for0	OK	OK	OK	OK	INV	INV	OK	OK	OK
+err_for_garbage	OK	OK	OK	OK	INV	INV	OK	OK	OK
+err_nested_depth0	OK	OK	OK	OK	INV	INV	OK	OK	OK
+err_two	OK	OK	OK	OK	INV	INV	OK	OK	OK
+err_three	OK	OK	OK	OK	INV	INV	OK	OK	OK
+err_safe_inner	OK	OK	OK	OK	OK	OK	OK	OK	OK

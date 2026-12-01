@@ -1,0 +1,22 @@
+# Predictions for the dcmmap case set, imagemagick.cve-2018-6405.
+# Provenance (BRIEF point 4): classes are derived from the stated invariant
+# (a palette-map pointer must hold no live allocation when a 0x0028 tag
+# reallocates it; graymap frees first at the base, red/green/blue do not).
+# The three provided files were run on the base before this file was written
+# (poc_before_leak{1,2,3}.log), so their ours:before cells are a consistency
+# check; the repeat_*, count1_blue and identify_blue cells and every after
+# and assert cell were written before those runs, a pre-registration.
+# ours model: the invariant over all four maps. dev model: the developer's
+# own account (free red/green/blue before realloc; graymap already correct).
+# Classes: OK, ASAN (a LeakSanitizer report), INV (the DCMMAP-INVARIANT
+# marker fired), - (no prediction).
+case	ours:before	ours:after	dev:before	dev:after	ours:assert_before	ours:assert_after
+provided_n1	ASAN	OK	ASAN	OK	INV	OK
+provided_n2	ASAN	OK	ASAN	OK	INV	OK
+provided_n3	ASAN	OK	ASAN	OK	INV	OK
+repeat_red	ASAN	OK	ASAN	OK	INV	OK
+repeat_green	ASAN	OK	ASAN	OK	INV	OK
+repeat_blue	ASAN	OK	ASAN	OK	INV	OK
+repeat_gray	OK	OK	OK	OK	OK	OK
+count1_blue	OK	OK	OK	OK	OK	OK
+identify_blue	ASAN	OK	ASAN	OK	INV	OK

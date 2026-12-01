@@ -1,0 +1,16 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	ours:gold	ours:min	dev:before	dev:after
+inbounds_mid	OK	OK	OK	OK	OK	OK	OK	OK
+inbounds_lastfit	OK	OK	OK	OK	OK	OK	OK	OK
+clamp_justover	OK	OK	OK	OK	OK	OK	OK	OK
+clamp_far	OK	OK	OK	OK	OK	OK	OK	OK
+below_window	OK	OK	OK	OK	OK	OK	OK	OK
+wrap_zero	OK	OK	OK	OK	OK	OK	OK	OK
+wrap_crash_low	ASAN	OK	INV	OK	OK	OK	ASAN	OK
+wrap_crash_poc	ASAN	OK	INV	OK	OK	OK	ASAN	OK
+wrap_crash_max	ASAN	OK	INV	OK	OK	OK	ASAN	OK
+wrap_crash_byte	ASAN	OK	INV	OK	OK	OK	ASAN	OK
+wrap_crash_big	ASAN	OK	INV	OK	OK	OK	ASAN	OK
+inline_short	OK	OK	OK	OK	OK	OK	OK	OK
+inline_long4	OK	OK	OK	OK	OK	OK	OK	OK
+overflow_probe	OK	OK	OK	OK	OK	OK	OK	OK
+count_guard	OK	OK	OK	OK	OK	OK	OK	OK

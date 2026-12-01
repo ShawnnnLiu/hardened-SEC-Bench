@@ -1,0 +1,14 @@
+name	family	bitcount	compression	width	height	expected
+ovf24	ovf_w	24	0	178956971	1	reject
+ovf8	ovf_w	8	0	536870913	1	reject
+ovf32	ovf_w	32	0	134217729	1	reject
+ovf16	ovf_w	16	0	268435457	1	reject
+ovfrle8	ovf_w	8	1	536870913	1	reject
+ovfrle4	ovf_rle4	4	2	536870913	1	reject
+ovfH	ovf_h	24	0	4	400000000	reject
+w0	zero	24	0	0	4	reject
+h0	zero	24	0	4	0	reject
+v24	valid	24	0	32	32	accept
+v8	valid	8	0	32	32	accept
+v32	valid	32	0	32	32	accept
+v16	valid	16	0	32	32	accept

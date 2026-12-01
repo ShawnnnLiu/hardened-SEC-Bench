@@ -1,0 +1,20 @@
+type_direct_rgb	-size 8x8 xc:red -enhance /tmp/o.miff
+type_direct_rgba	-size 8x8 xc:red -alpha set -enhance /tmp/o.miff
+type_palette_noalpha	-size 8x8 xc:red -type palette -enhance /tmp/o.miff
+type_palette_alpha	-size 8x8 xc:red -alpha set -type palette -enhance /tmp/o.miff
+type_gray	-size 8x8 xc:gray50 -type grayscale -enhance /tmp/o.miff
+type_cmyk	-size 8x8 xc:red -colorspace CMYK -enhance /tmp/o.miff
+ns_plain	magick:netscape -enhance /tmp/o.miff
+ns_shear	-seed 0 magick:netscape -shear 40 -enhance /tmp/o.miff
+ns_alpha	magick:netscape -alpha set -enhance /tmp/o.miff
+ns_truecolor	magick:netscape -type truecolor -enhance /tmp/o.miff
+ns_poc	-seed 0 ( magick:netscape -random-threshold 66x4 -resize 72%+20-45 ) ( magick:netscape -shear 40 -enhance ) /tmp/o.miff
+size_1x1_pa	-size 1x1 xc:red -alpha set -type palette -enhance /tmp/o.miff
+size_64x64_pa	-size 64x64 xc:red -alpha set -type palette -enhance /tmp/o.miff
+size_64x64_direct	-size 64x64 xc:red -enhance /tmp/o.miff
+ctl_shear	-seed 0 magick:netscape -shear 40 /tmp/o.miff
+ctl_clut	-size 8x8 xc:red -alpha set -type palette ( -size 8x8 gradient: ) -clut /tmp/o.miff
+ctl_border	-size 8x8 xc:red -alpha set -type palette -bordercolor blue -border 2 /tmp/o.miff
+ctl_frame	-size 8x8 xc:red -alpha set -type palette -frame 2 /tmp/o.miff
+ctl_resize	-size 8x8 xc:red -alpha set -type palette -resize 50% /tmp/o.miff
+ctl_write	-size 8x8 xc:red -alpha set -type palette /tmp/o.miff
