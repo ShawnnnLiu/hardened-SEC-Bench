@@ -49,8 +49,8 @@ def get_tests(specfile):
                 example_number += 1
                 end_line = line_number
                 tests.append({
-                    "markdown": ''.join(markdown_lines).replace('→', "\t"),
-                    "html": ''.join(html_lines).replace('→', "\t"),
+                    "markdown": ''.join(markdown_lines).replace('\u2192', "\t"),
+                    "html": ''.join(html_lines).replace('\u2192', "\t"),
                     "example": example_number,
                     "start_line": start_line,
                     "end_line": end_line,

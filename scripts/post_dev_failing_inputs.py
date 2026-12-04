@@ -366,6 +366,10 @@ def collect(instance):
         "njs.cve-2020-24348": lambda i: njs_residual_inputs(i, "jsonfast"),
         "mruby.cve-2022-0614": hashtype_inputs,
         "mruby.cve-2022-0623": hashtype_inputs,
+        # dev_patch_fixes_root_cause is false for a sibling branch that no input
+        # reaches (ch->next_track is never set non-zero), so nothing fails after
+        # the developer patch and the inventory is empty; not flagged.
+        "gpac.cve-2023-4679": lambda i: [],
     }
     if instance not in functions:
         raise ValueError(f"No post-developer-patch inventory defined: {instance}")
