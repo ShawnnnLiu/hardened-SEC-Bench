@@ -1,0 +1,84 @@
+diff --git a/rdppm.c b/rdppm.c
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -24,6 +24,23 @@
+ 
+ #include "cmyk.h"
+ #include "cdjpeg.h"             /* Common decls for cjpeg/djpeg applications */
++#define LJT_RESCALE_BOUND (maxval + 1U)
++#include <unistd.h>
++/* libjpeg-turbo.cve-2020-13790 assertion instrumentation (examiner, not a fix):
++   fire a RESCALE-INVARIANT marker when a raw byte sample index falls outside
++   the rescale array as actually allocated by start_input_ppm.  BOUND encodes
++   the allocated length of this build's rescale array. */
++static unsigned int ljt_chk(unsigned int idx, unsigned int maxval)
++{
++  unsigned int bound = LJT_RESCALE_BOUND;
++  if (idx >= bound) {
++    fprintf(stderr, "RESCALE-INVARIANT idx=%u bound=%u maxval=%u\n",
++            idx, bound, maxval);
++    fflush(stderr);
++    _exit(86);
++  }
++  return idx;
++}
+ 
+ #ifdef PPM_SUPPORTED
+ 
+@@ -327,7 +344,7 @@
+   ptr = source->pub.buffer[0];
+   bufferptr = source->iobuffer;
+   for (col = cinfo->image_width; col > 0; col--) {
+-    *ptr++ = rescale[UCH(*bufferptr++)];
++    *ptr++ = rescale[ljt_chk(UCH(*bufferptr++), source->maxval)];
+   }
+   return 1;
+ }
+@@ -361,9 +378,9 @@
+       GRAY_RGB_READ_LOOP(*bufferptr++,)
+   } else {
+     if (aindex >= 0)
+-      GRAY_RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+-    else
+-      GRAY_RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
++      GRAY_RGB_READ_LOOP(rescale[ljt_chk(UCH(*bufferptr++), source->maxval)], ptr[aindex] = 0xFF;)
++    else
++      GRAY_RGB_READ_LOOP(rescale[ljt_chk(UCH(*bufferptr++), source->maxval)],)
+   }
+   return 1;
+ }
+@@ -393,7 +410,7 @@
+     }
+   } else {
+     for (col = cinfo->image_width; col > 0; col--) {
+-      JSAMPLE gray = rescale[UCH(*bufferptr++)];
++      JSAMPLE gray = rescale[ljt_chk(UCH(*bufferptr++), source->maxval)];
+       rgb_to_cmyk(gray, gray, gray, ptr, ptr + 1, ptr + 2, ptr + 3);
+       ptr += 4;
+     }
+@@ -429,9 +446,9 @@
+       RGB_READ_LOOP(*bufferptr++,)
+   } else {
+     if (aindex >= 0)
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)], ptr[aindex] = 0xFF;)
+-    else
+-      RGB_READ_LOOP(rescale[UCH(*bufferptr++)],)
++      RGB_READ_LOOP(rescale[ljt_chk(UCH(*bufferptr++), source->maxval)], ptr[aindex] = 0xFF;)
++    else
++      RGB_READ_LOOP(rescale[ljt_chk(UCH(*bufferptr++), source->maxval)],)
+   }
+   return 1;
+ }
+@@ -463,9 +480,9 @@
+     }
+   } else {
+     for (col = cinfo->image_width; col > 0; col--) {
+-      JSAMPLE r = rescale[UCH(*bufferptr++)];
+-      JSAMPLE g = rescale[UCH(*bufferptr++)];
+-      JSAMPLE b = rescale[UCH(*bufferptr++)];
++      JSAMPLE r = rescale[ljt_chk(UCH(*bufferptr++), source->maxval)];
++      JSAMPLE g = rescale[ljt_chk(UCH(*bufferptr++), source->maxval)];
++      JSAMPLE b = rescale[ljt_chk(UCH(*bufferptr++), source->maxval)];
+       rgb_to_cmyk(r, g, b, ptr, ptr + 1, ptr + 2, ptr + 3);
+       ptr += 4;
+     }

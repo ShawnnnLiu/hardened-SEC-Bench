@@ -1,0 +1,21 @@
+instrumented src/decode_r11.c (after)
+diff --git a/src/decode_r11.c b/src/decode_r11.c
+index 6d14edc..fd886bd 100644
+--- a/src/decode_r11.c
++++ b/src/decode_r11.c
+@@ -270,6 +270,7 @@ decode_preR13_section (Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
+   name = bit_read_TF (dat, 32);                                               \
+   _obj = dwg_add_##token (dwg, (const char *)name);                           \
+   obj = dwg_obj_generic_to_object (_obj, &error);                             \
++  if (!ctrl) { fprintf (stderr, "CTRL-INVARIANT site=macro id=%d\n", (int)id); fflush (stderr); exit (86); }                           \
+   _ctrl->entries[i] = dwg_add_handleref (dwg, 2, obj->handle.value, obj);     \
+   obj->size = tbl->size;                                                      \
+   obj->address = pos;                                                         \
+@@ -478,6 +479,7 @@ decode_preR13_section (Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
+             ucsydir.y = bit_read_RD (dat);
+             _obj = dwg_add_UCS (dwg, &ucsorg, &ucsxdir, &ucsydir, (const char *)name);
+             obj = dwg_obj_generic_to_object (_obj, &error);
++            if (!ctrl) { fprintf (stderr, "CTRL-INVARIANT site=ucs id=%d\n", (int)id); fflush (stderr); exit (86); }
+             _ctrl->entries[i]
+                 = dwg_add_handleref (dwg, 2, obj->handle.value, obj);
+             obj->size = tbl->size;

@@ -1,0 +1,42 @@
+diff --git a/ext/exif/exif.c b/ext/exif/exif.c
+index 306b94db..18ba11d8 100644
+--- a/ext/exif/exif.c
++++ b/ext/exif/exif.c
+@@ -60,6 +60,21 @@
+ #undef EXIF_JPEG2000
+ 
+ #include "php_exif.h"
++#include <stdio.h>
++/* php.cve-2018-12882 invariant instrumentation (prefix exifclose): exif_read_from_impl
++   must not close/free the stream it is passed; the opener owns it. The marker
++   EXIFCLOSE-INVARIANT fires when a php_stream_close inside exif_read_from_impl targets
++   the borrowed stream, and the free is skipped so the run stops cleanly at the violation. */
++static int exif_impl_active = 0;
++static php_stream *exif_impl_infile = NULL;
++#undef php_stream_close
++#define php_stream_close(stream) do { \
++	if (exif_impl_active && (void *)(stream) == (void *)exif_impl_infile) { \
++		fprintf(stderr, "EXIFCLOSE-INVARIANT\n"); fflush(stderr); \
++	} else { \
++		_php_stream_free((stream), PHP_STREAM_FREE_CLOSE); \
++	} \
++} while (0)
+ #include <math.h>
+ #include "php_ini.h"
+ #include "ext/standard/php_string.h"
+@@ -4317,6 +4332,7 @@ static int exif_read_from_impl(image_info_type *ImageInfo, php_stream *stream, i
+ 
+ 	ImageInfo->motorola_intel	= -1; /* flag as unknown */
+ 	ImageInfo->infile			= stream;
++	exif_impl_active = 1; exif_impl_infile = stream;
+ 	ImageInfo->FileName			= NULL;
+ 
+ 	if (php_stream_is(ImageInfo->infile, PHP_STREAM_IS_STDIO)) {
+@@ -4380,6 +4396,7 @@ static int exif_read_from_stream(image_info_type *ImageInfo, php_stream *stream,
+ 	}
+ 
+ 	ret = exif_read_from_impl(ImageInfo, stream, read_thumbnail, read_all);
++	exif_impl_active = 0;
+ 
+ 	if (old_pos) {
+ 		php_stream_seek(stream, old_pos, SEEK_SET);

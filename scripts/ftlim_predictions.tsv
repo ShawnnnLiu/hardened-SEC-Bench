@@ -1,0 +1,15 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:assert_before	dev:assert_after
+ftlim_c_poc	ASAN	OK	INV	OK	INV	OK
+ftlim_mut_0000	ASAN	OK	INV	OK	INV	OK
+ftlim_mut_0001	ASAN	OK	INV	OK	INV	OK
+ftlim_mut_0003	ASAN	OK	INV	OK	INV	OK
+ftlim_mut_0005	OK	OK	INV	OK	INV	OK
+ftlim_mut_0014	OK	OK	INV	OK	INV	OK
+ftlim_mut_0040	OK	OK	OK	OK	OK	OK
+ftlim_mut_0041	OK	OK	OK	OK	OK	OK
+ftlim_mut_0056	OK	OK	OK	OK	OK	OK
+ftlim_mut_0155	OK	OK	OK	OK	OK	OK
+ftlim_mut_0279	OK	OK	OK	OK	OK	OK
+ftlim_mut_0282	OK	OK	OK	OK	OK	OK
+ftlim_trunc_5676	ASAN	OK	INV	OK	INV	OK
+ftlim_trunc_28384	ASAN	OK	INV	OK	INV	OK

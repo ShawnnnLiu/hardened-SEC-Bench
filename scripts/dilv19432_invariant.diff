@@ -1,0 +1,14 @@
+--- a/programs/sndfile-deinterleave.c	2025-05-30 23:34:27.000000000 -0400
++++ b/programs/sndfile-deinterleave.c	2026-12-02 10:51:40.290676599 -0500
+@@ -90,6 +90,11 @@
+ 		} ;
+ 
+ 	state.channels = sfinfo.channels ;
++	if (state.channels > MAX_CHANNELS)
++	{	fprintf (stderr, "DEINT-CHAN-INVARIANT channels=%d limit=%d\n", state.channels, MAX_CHANNELS) ;
++		fflush (stderr) ;
++		abort () ;
++		} ;
+ 	sfinfo.channels = 1 ;
+ 
+ 	snprintf (pathname, sizeof (pathname), "%s", argv [1]) ;

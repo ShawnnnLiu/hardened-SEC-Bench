@@ -1,0 +1,30 @@
+# FINAL predictions for gpac.cve-2023-5998
+# ours: the from-start memcpy over-reads only on the bytes_from_store (straddle) path where size=parse+bytes_from_store+hdr_offset exceeds remain;
+#   an ASan report needs the straddle's final input block to be full (5000 bytes in the 5001 buffer) so the over-read crosses the allocation (crash cases);
+#   a truncated final block violates the same invariant but the over-read stays inside the 5001 buffer, so no ASan, while the assertion marker still fires (invonly cases);
+#   the else branch (start code fully inside the block, bytes_from_store==0) keeps size<=remain, so no violation.
+# dev: developer commit db74835944 'add size check' breaks on size>remain on the bytes_from_store path; same scope as ours for the ASan observable.
+# before/after columns: the before build ran first in the pilot (predictions_pilot.tsv), so for those two builds these are consistency checks; the assert_before/assert_after columns are predictions written before those builds existed.
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc_dash	ASAN	OK	INV	OK	ASAN	OK
+poc_inspect	ASAN	OK	INV	OK	ASAN	OK
+poc_sh1_dash	ASAN	OK	INV	OK	ASAN	OK
+poc_sh1_inspect	ASAN	OK	INV	OK	ASAN	OK
+poc_trunc_r64_dash	OK	OK	INV	OK	OK	OK
+poc_trunc_r64_inspect	OK	OK	INV	OK	OK	OK
+poc_trunc_r1024_dash	OK	OK	INV	OK	OK	OK
+poc_trunc_r1024_inspect	OK	OK	INV	OK	OK	OK
+poc_trunc_r4096_dash	OK	OK	INV	OK	OK	OK
+poc_trunc_r4096_inspect	OK	OK	INV	OK	OK	OK
+poc_sh2_dash	OK	OK	OK	OK	OK	OK
+poc_sh2_inspect	OK	OK	OK	OK	OK	OK
+poc_sh3_dash	OK	OK	OK	OK	OK	OK
+poc_sh3_inspect	OK	OK	OK	OK	OK	OK
+poc_sh5_dash	OK	OK	OK	OK	OK	OK
+poc_sh5_inspect	OK	OK	OK	OK	OK	OK
+valid_dead.m1v_dash	OK	OK	OK	OK	OK	OK
+valid_dead.m1v_inspect	OK	OK	OK	OK	OK	OK
+valid_count.cmp_dash	OK	OK	OK	OK	OK	OK
+valid_count.cmp_inspect	OK	OK	OK	OK	OK	OK
+valid_mp4sp.cmp_dash	OK	OK	OK	OK	OK	OK
+valid_mp4sp.cmp_inspect	OK	OK	OK	OK	OK	OK

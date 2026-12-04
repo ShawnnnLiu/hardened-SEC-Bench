@@ -1,0 +1,28 @@
+diff --git a/libfaad/specrec.c b/libfaad/specrec.c
+index 9797d6e..a46bdce 100644
+--- a/libfaad/specrec.c
++++ b/libfaad/specrec.c
+@@ -40,6 +40,7 @@
+ 
+ #include <string.h>
+ #include <stdlib.h>
++#include <stdio.h>
+ #include "specrec.h"
+ #include "filtbank.h"
+ #include "syntax.h"
+@@ -1118,6 +1119,15 @@ uint8_t reconstruct_channel_pair(NeAACDecStruct *hDecoder, ic_stream *ics1, ic_s
+         hDecoder->element_alloced[hDecoder->fr_ch_ele] = 1;
+     }
+ 
++    /* INVARIANT: before the channel-pair filter bank runs, both channels of
++       this element slot must have an allocated fb_intermed buffer. */
++    if (hDecoder->fb_intermed[cpe->channel] == NULL ||
++        hDecoder->fb_intermed[cpe->paired_channel] == NULL) {
++        fprintf(stderr, "FBINTERMED-INVARIANT ch=%d paired=%d\n",
++                (int)cpe->channel, (int)cpe->paired_channel);
++        abort();
++    }
++
+     /* dequantisation and scaling */
+     retval = quant_to_spec(hDecoder, ics1, spec_data1, spec_coef1, hDecoder->frameLength);
+     if (retval > 0)

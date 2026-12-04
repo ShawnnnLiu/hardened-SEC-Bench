@@ -1,0 +1,12 @@
+diff --git a/coders/uil.c b/coders/uil.c
+index beda560..5d42fd1 100644
+--- a/coders/uil.c
++++ b/coders/uil.c
+@@ -270,6 +270,7 @@ static MagickBooleanType WriteUILImage(const ImageInfo *image_info,Image *image,
+               break;
+             for (x=0; x < (ssize_t) image->columns; x++)
+             {
++              if (i != (ssize_t) (y*(ssize_t) image->columns+x)) { (void) fprintf(stderr,"UILMATTE-INVARIANT i=%g pos=%g\n",(double) i,(double) (y*(ssize_t) image->columns+x)); (void) fflush(stderr); abort(); }
+               if (matte_image[i] != 0)
+                 SetPixelIndex(image,(Quantum) image->colors,q);
+               q+=GetPixelChannels(image);

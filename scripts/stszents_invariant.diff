@@ -1,0 +1,16 @@
+diff --git a/frontend/mp4read.c b/frontend/mp4read.c
+--- a/frontend/mp4read.c
++++ b/frontend/mp4read.c
+@@ -348,6 +348,12 @@ static int stszin(int size)
+     mp4config.frame.data = malloc(sizeof(*mp4config.frame.data)
+                                   * (mp4config.frame.ents + 1));
+
++    if ((mp4config.frame.ents + 1) == 0) {
++        fprintf(stderr, "STSZ-INVARIANT ents+1 wrapped to zero (ents=0x%08x), allocation undersized\n", mp4config.frame.ents);
++        fflush(stderr);
++        abort();
++    }
++
+     if (!mp4config.frame.data)
+         return ERR_FAIL;
+

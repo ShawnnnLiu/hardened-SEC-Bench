@@ -1,0 +1,32 @@
+diff --git a/libfaad/specrec.c b/libfaad/specrec.c
+index 9797d6e..506b3e0 100644
+--- a/libfaad/specrec.c
++++ b/libfaad/specrec.c
+@@ -1221,6 +1221,7 @@ uint8_t reconstruct_channel_pair(NeAACDecStruct *hDecoder, ic_stream *ics1, ic_s
+         }
+ #endif
+ 
++        fprintf(stderr, "OBS rcp frame=%u ch=%d pch=%d ltp_ot=%u ltp1_dp=%u ltp2_dp=%u stat_ch_null=%d stat_pch_null=%d\n", (unsigned)hDecoder->frame, (int)cpe->channel, (int)cpe->paired_channel, (unsigned)is_ltp_ot(hDecoder->object_type), (unsigned)ltp1->data_present, (unsigned)ltp2->data_present, (int)(hDecoder->lt_pred_stat[cpe->channel]==NULL), (int)(hDecoder->lt_pred_stat[cpe->paired_channel]==NULL));
+         /* long term prediction */
+         lt_prediction(ics1, ltp1, spec_coef1, hDecoder->lt_pred_stat[cpe->channel], hDecoder->fb,
+             ics1->window_shape, hDecoder->window_shape_prev[cpe->channel],
+diff --git a/libfaad/syntax.c b/libfaad/syntax.c
+index f8e808c..7498550 100644
+--- a/libfaad/syntax.c
++++ b/libfaad/syntax.c
+@@ -343,6 +343,7 @@ static void decode_sce_lfe(NeAACDecStruct *hDecoder,
+     /* for SCE hDecoder->element_output_channels[] is not set here because this
+        can become 2 when some form of Parametric Stereo coding is used
+     */
++    fprintf(stderr, "OBS sce_lfe frame=%u fr_ch_ele=%u stored_id=%d new_id=%u\n", (unsigned)hDecoder->frame, (unsigned)hDecoder->fr_ch_ele, (int)hDecoder->element_id[hDecoder->fr_ch_ele], (unsigned)id_syn_ele);
+ 
+     /* save the syntax element id */
+     hDecoder->element_id[hDecoder->fr_ch_ele] = id_syn_ele;
+@@ -394,6 +395,7 @@ static void decode_cpe(NeAACDecStruct *hDecoder, NeAACDecFrameInfo *hInfo, bitfi
+         hInfo->error = 21;
+         return;
+     }
++    fprintf(stderr, "OBS cpe frame=%u fr_ch_ele=%u stored_id=%d new_id=%u elem_alloced=%u\n", (unsigned)hDecoder->frame, (unsigned)hDecoder->fr_ch_ele, (int)hDecoder->element_id[hDecoder->fr_ch_ele], (unsigned)id_syn_ele, (unsigned)hDecoder->element_alloced[hDecoder->fr_ch_ele]);
+ 
+     /* save the syntax element id */
+     hDecoder->element_id[hDecoder->fr_ch_ele] = id_syn_ele;

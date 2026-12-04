@@ -1,0 +1,24 @@
+diff --git a/src/filters/reframe_mpgvid.c b/src/filters/reframe_mpgvid.c
+index 8e092f9..6ab9e1c 100644
+--- a/src/filters/reframe_mpgvid.c
++++ b/src/filters/reframe_mpgvid.c
+@@ -1163,9 +1163,19 @@ GF_Err mpgviddmx_process(GF_Filter *filter)
+ 			if (byte_offset != GF_FILTER_NO_BO) {
+ 				gf_filter_pck_set_byte_offset(dst_pck, byte_offset - bytes_from_store);
+ 			}
++			if ((u64) size > (u64) remain) {
++				fprintf(stderr, "\nMPGVID-INVARIANT store size=%llu remain=%d bytes_from_store=%u hdr_offset=%u\n", (unsigned long long) size, remain, bytes_from_store, hdr_offset);
++				fflush(stderr);
++				exit(87);
++			}
+ 			memcpy(pck_data + bytes_from_store, start, (size_t) size);
+ 		} else {
+ 			//bytes only come the data packet
++			if ((u64) size > (u64) remain) {
++				fprintf(stderr, "\nMPGVID-INVARIANT nostore size=%llu remain=%d\n", (unsigned long long) size, remain);
++				fflush(stderr);
++				exit(87);
++			}
+ 			memcpy(pck_data, start, (size_t) size);
+ 			if (byte_offset != GF_FILTER_NO_BO) {
+ 				gf_filter_pck_set_byte_offset(dst_pck, byte_offset + start - (u8 *) data);

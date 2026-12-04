@@ -1,0 +1,21 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..db23dab 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -37,6 +37,8 @@
+ 
+ #include "sbr_syntax.h"
+ #include "sbr_hfadj.h"
++#include <stdio.h>
++#include <stdlib.h>
+ 
+ #include "sbr_noise.h"
+ 
+@@ -1284,6 +1286,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+                  */
+                 if (S_index_mapped == 0)
+                 {
++                    if (m >= MAX_M) { fprintf(stderr, "SMIDX-INVARIANT m=%d M=%d\n", (int)m, (int)sbr->M); fflush(stderr); abort(); }
+                     S_M[m] = 0;
+                 } else {
+                     S_M[m] = sbr->E_orig[ch][current_res_band2][l] * Q_div;

@@ -1,0 +1,16 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	ours:min	ours:gold	dev:assert_before	dev:assert_after
+poc	ASAN	OK	INV	OK	OK	OK	INV	OK
+inb_0	OK	OK	OK	OK	OK	OK	OK	OK
+inb_1	OK	OK	OK	OK	OK	OK	OK	OK
+inb_2	OK	OK	OK	OK	OK	OK	OK	OK
+inb_3	OK	OK	OK	OK	OK	OK	OK	OK
+inb_4	OK	OK	OK	OK	OK	OK	OK	OK
+trunc_0	OK	OK	OK	OK	OK	OK	OK	OK
+trunc_1	OK	OK	OK	OK	OK	OK	OK	OK
+trunc_2	OK	OK	OK	OK	OK	OK	OK	OK
+trunc_3	OK	OK	OK	OK	OK	OK	OK	OK
+trunc_4	OK	OK	OK	OK	OK	OK	OK	OK
+breach_0	ASAN	OK	INV	OK	OK	OK	INV	OK
+breach_1	ASAN	OK	INV	OK	OK	OK	INV	OK
+breach_2	ASAN	OK	INV	OK	OK	OK	INV	OK
+breach_3	ASAN	OK	INV	OK	OK	OK	INV	OK

@@ -1,0 +1,14 @@
+case	ours:before	ours:after	ours:gold	ours:assert_before	ours:assert_after	dev:before	dev:after
+crash_n01	ASAN	OK	OK	INV	OK	ASAN	OK
+crash_n02	ASAN	OK	OK	INV	OK	ASAN	OK
+crash_n03	ASAN	OK	OK	INV	OK	ASAN	OK
+kxrej_n01	OK	OK	OK	OK	OK	OK	OK
+kxrej_n02	OK	OK	OK	OK	OK	OK	OK
+nearb_n01	OK	OK	OK	OK	OK	ASAN	OK
+nearb_n02	OK	OK	OK	OK	OK	ASAN	OK
+noreach_n01	OK	OK	OK	OK	OK	ASAN	OK
+noreach_n02	OK	OK	OK	OK	OK	ASAN	OK
+poc_n01	ASAN	OK	OK	INV	OK	ASAN	OK
+validm_n01	OK	OK	OK	OK	OK	OK	OK
+validm_n02	OK	OK	OK	OK	OK	OK	OK
+validm_n03	OK	OK	OK	OK	OK	OK	OK

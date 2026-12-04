@@ -1,0 +1,16 @@
+case	ours:before	ours:after	ours:gold	ours:assert_before	ours:assert_after	dev:before	dev:after
+poc	ASAN	OK	OK	INV	OK	ASAN	OK
+lag0000	OK	OK	OK	OK	OK	OK	OK
+lag0008	OK	OK	OK	OK	OK	OK	OK
+lag0256	OK	OK	OK	OK	OK	OK	OK
+lag0512	OK	OK	OK	OK	OK	OK	OK
+lag0952	OK	OK	OK	OK	OK	OK	OK
+lag0959	OK	OK	OK	OK	OK	OK	OK
+lag0960	OK	OK	OK	OK	OK	OK	OK
+lag0961	ASAN	OK	OK	INV	OK	ASAN	OK
+lag0968	ASAN	OK	OK	INV	OK	ASAN	OK
+lag1000	ASAN	OK	OK	INV	OK	ASAN	OK
+lag1023	ASAN	OK	OK	INV	OK	ASAN	OK
+noltp	OK	OK	OK	OK	OK	OK	OK
+trunc0064	OK	OK	OK	OK	OK	OK	OK
+trunc0256	OK	OK	OK	OK	OK	OK	OK

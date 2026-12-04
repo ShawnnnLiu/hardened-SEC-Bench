@@ -1,0 +1,10 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after
+uaf_poc	ASAN	OK	INV	OK	ASAN	OK
+uaf_badtag	ASAN	OK	INV	OK	ASAN	OK
+uaf_eof	ASAN	OK	INV	OK	ASAN	OK
+uaf_jpeg	ASAN	OK	INV	OK	ASAN	OK
+safe_delim	OK	OK	OK	OK	OK	OK
+safe_oversize	OK	OK	OK	OK	OK	OK
+safe_validfrag	OK	OK	OK	OK	OK	OK
+safe_nframes0	OK	OK	OK	OK	OK	OK
+safe_plain	OK	OK	OK	OK	OK	OK

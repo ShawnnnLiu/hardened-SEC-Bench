@@ -1,0 +1,14 @@
+case	family	source	dbg_M_on_base
+crash_n01	crash	scratch/mutants/m_01_01.bin	dbg=[SBRM-DBG M=49 kx=15;SBRM-DBG M=53 kx=11;]
+crash_n02	crash	scratch/mutants/m_28_00.bin	dbg=[SBRM-DBG M=49 kx=15;SBRM-DBG M=53 kx=11;]
+crash_n03	crash	scratch/mutants/m_35_7f.bin	dbg=[SBRM-DBG M=49 kx=15;SBRM-DBG M=53 kx=11;]
+kxrej_n01	kxrej	scratch/mutants/m_18_3f.bin	dbg=[SBRM-DBG M=29 kx=35;SBRM-DBG M=37 kx=27;]
+kxrej_n02	kxrej	scratch/mutants/m_18_55.bin	dbg=[SBRM-DBG M=29 kx=35;SBRM-DBG M=37 kx=27;]
+nearb_n01	nearb	scratch/mutants/m_20_7f.bin	dbg=[SBRM-DBG M=48 kx=16;SBRM-DBG M=53 kx=11;]
+nearb_n02	nearb	scratch/mutants/m_20_ff.bin	dbg=[SBRM-DBG M=44 kx=20;SBRM-DBG M=53 kx=11;]
+noreach_n01	noreach	scratch/mutants/m_16_01.bin	dbg=[SBRM-DBG M=49 kx=15;SBRM-DBG M=53 kx=11;]
+noreach_n02	noreach	scratch/mutants/m_20_3f.bin	dbg=[SBRM-DBG M=49 kx=15;SBRM-DBG M=53 kx=11;]
+poc_n01	poc	/testcase/013-stack-buffer-overflow-sbr_hfadj_1287	first=49;revert=53(used)
+validm_n01	validm	scratch/mutants/m_19_c0.bin	dbg=[SBRM-DBG M=4 kx=11;]
+validm_n02	validm	scratch/mutants/m_19_f0.bin	dbg=[SBRM-DBG M=25 kx=12;]
+validm_n03	validm	scratch/mutants/m_19_ff.bin	dbg=[SBRM-DBG M=20 kx=16;]

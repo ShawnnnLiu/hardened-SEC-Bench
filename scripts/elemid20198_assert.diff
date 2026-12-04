@@ -1,0 +1,23 @@
+--- a/libfaad/filtbank.c
++++ b/libfaad/filtbank.c
+@@ -31,6 +31,7 @@
+ #include "common.h"
+ #include "structs.h"
+ 
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #ifdef _WIN32_WCE
+@@ -168,6 +169,12 @@ void ifilter_bank(fb_info *fb, uint8_t window_sequence, uint8_t window_shape,
+ {
+     int16_t i;
+     ALIGN real_t transf_buf[2*1024] = {0};
+ 
++    /* elemid20198 assertion: ifilter_bank's time_out and overlap buffers for
++       this channel must be allocated (the memory-safety invariant). */
++    if (time_out == NULL || overlap == NULL) {
++        fprintf(stderr, "IFBANK-INVARIANT time_out=%p overlap=%p\n", (void*)time_out, (void*)overlap);
++        abort();
++    }
+     const real_t *window_long = NULL;
+     const real_t *window_long_prev = NULL;

@@ -1,0 +1,9 @@
+case	dev:before_big	dev:after_big	dev:assert_before_big	dev:assert_after_big	ours:before_big	ours:after_big	ours:assert_before_big	ours:assert_after_big
+poc	ASAN	WRONG	INV	WRONG	ASAN	WRONG	INV	WRONG
+p6big_m1_over	ASAN	OK	INV	OK	ASAN	OK	INV	OK
+p6big_m2_over	ASAN	OK	INV	OK	ASAN	OK	INV	OK
+p6big_m100_over	ASAN	OK	INV	OK	ASAN	OK	INV	OK
+p5big_m1_over	ASAN	OK	INV	OK	ASAN	OK	INV	OK
+p5big_m100_over	ASAN	OK	INV	OK	ASAN	OK	INV	OK
+p6big_m100_in	OK	OK	OK	OK	OK	OK	OK	OK
+p5big_m100_in	OK	OK	OK	OK	OK	OK	OK	OK

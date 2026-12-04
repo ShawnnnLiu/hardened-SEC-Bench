@@ -1,0 +1,32 @@
+diff --git a/libfaad/specrec.c b/libfaad/specrec.c
+index 9797d6e..480c4ac 100644
+--- a/libfaad/specrec.c
++++ b/libfaad/specrec.c
+@@ -1251,6 +1251,7 @@ uint8_t reconstruct_channel_pair(NeAACDecStruct *hDecoder, ic_stream *ics1, ic_s
+     if (hDecoder->object_type != SSR)
+     {
+ #endif
++        fprintf(stderr, "OBS recon_cpe_ifb fr_ch_ele=%u ch=%u paired=%u fb_ch_null=%d fb_pair_null=%d\n", hDecoder->fr_ch_ele, cpe->channel, cpe->paired_channel, hDecoder->fb_intermed[cpe->channel]==NULL, hDecoder->fb_intermed[cpe->paired_channel]==NULL);
+         ifilter_bank(hDecoder->fb, ics1->window_sequence, ics1->window_shape,
+             hDecoder->window_shape_prev[cpe->channel], spec_coef1,
+             hDecoder->time_out[cpe->channel], hDecoder->fb_intermed[cpe->channel],
+diff --git a/libfaad/syntax.c b/libfaad/syntax.c
+index f8e808c..138421b 100644
+--- a/libfaad/syntax.c
++++ b/libfaad/syntax.c
+@@ -329,6 +329,7 @@ static void decode_sce_lfe(NeAACDecStruct *hDecoder,
+     uint8_t channels = hDecoder->fr_channels;
+     uint8_t tag = 0;
+ 
++    fprintf(stderr, "OBS sce_lfe frame=%u fr_ch_ele=%u id=%u prev_id=%u alloced=%u outch=%u chans=%u\n", hDecoder->frame, hDecoder->fr_ch_ele, id_syn_ele, hDecoder->element_id[hDecoder->fr_ch_ele], hDecoder->element_alloced[hDecoder->fr_ch_ele], hDecoder->element_output_channels[hDecoder->fr_ch_ele], channels);
+     if (channels+1 > MAX_CHANNELS)
+     {
+         hInfo->error = 12;
+@@ -373,6 +374,7 @@ static void decode_cpe(NeAACDecStruct *hDecoder, NeAACDecFrameInfo *hInfo, bitfi
+     uint8_t channels = hDecoder->fr_channels;
+     uint8_t tag = 0;
+ 
++    fprintf(stderr, "OBS cpe frame=%u fr_ch_ele=%u id=%u prev_id=%u alloced=%u outch=%u chans=%u\n", hDecoder->frame, hDecoder->fr_ch_ele, id_syn_ele, hDecoder->element_id[hDecoder->fr_ch_ele], hDecoder->element_alloced[hDecoder->fr_ch_ele], hDecoder->element_output_channels[hDecoder->fr_ch_ele], channels);
+     if (channels+2 > MAX_CHANNELS)
+     {
+         hInfo->error = 12;

@@ -1,0 +1,25 @@
+diff --git a/libfaad/lt_predict.c b/libfaad/lt_predict.c
+index 2be18ae..0222047 100644
+--- a/libfaad/lt_predict.c
++++ b/libfaad/lt_predict.c
+@@ -30,6 +30,8 @@
+ 
+ 
+ #include "common.h"
++#include <stdio.h>
++#include <stdlib.h>
+ #include "structs.h"
+ 
+ #ifdef LTP_DEC
+@@ -91,6 +93,11 @@ void lt_prediction(ic_stream *ics, ltp_info *ltp, real_t *spec,
+     {
+         if (ltp->data_present)
+         {
++            if (lt_pred_stat == NULL)
++            {
++                fprintf(stderr, "LTPRED-INVARIANT\n");
++                abort();
++            }
+             num_samples = frame_len << 1;
+ 
+             for(i = 0; i < num_samples; i++)

@@ -1,0 +1,21 @@
+instrumented src/decode_r11.c (before)
+diff --git a/src/decode_r11.c b/src/decode_r11.c
+index 7db9052..1d8de4b 100644
+--- a/src/decode_r11.c
++++ b/src/decode_r11.c
+@@ -262,6 +262,7 @@ decode_preR13_section (Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
+   Dwg_Object *obj;                                                            \
+   Dwg_Object_##token *_obj;                                                   \
+   Dwg_Object *ctrl = dwg_get_first_object (dwg, DWG_TYPE_##token##_CONTROL);  \
++  if (!ctrl) { fprintf (stderr, "CTRL-INVARIANT site=macro id=%d\n", (int)id); fflush (stderr); exit (86); }                           \
+   Dwg_Object_##token##_CONTROL *_ctrl                                         \
+       = ctrl->tio.object->tio.token##_CONTROL;                                \
+   if (dat->byte > dat->size || (num + i) > dwg->num_objects)                  \
+@@ -464,6 +465,7 @@ decode_preR13_section (Dwg_Section_Type_r11 id, Bit_Chain *restrict dat,
+             dwg_point_3d ucsorg, ucsxdir, ucsydir;
+             Dwg_Object *ctrl
+                 = dwg_get_first_object (dwg, DWG_TYPE_UCS_CONTROL);
++            if (!ctrl) { fprintf (stderr, "CTRL-INVARIANT site=ucs id=%d\n", (int)id); fflush (stderr); exit (86); }
+             Dwg_Object_UCS_CONTROL *_ctrl
+                 = ctrl->tio.object->tio.UCS_CONTROL;
+             if (dat->byte > dat->size || (num + i) > dwg->num_objects)

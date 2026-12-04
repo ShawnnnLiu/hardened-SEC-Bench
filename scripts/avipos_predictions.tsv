@@ -1,0 +1,7 @@
+case	ours:before	ours:after	ours:assert_before	ours:assert_after	dev:before	dev:after	dev:assert_before	dev:assert_after
+poc	ASAN	OK	INV	OK	ASAN	OK	INV	OK
+v_fixlen	OK	OK	OK	OK	OK	OK	OK	OK
+v_altframe	ASAN	OK	INV	OK	ASAN	OK	INV	OK
+a_bigonly	ASAN	OK	INV	OK	OK	OK	OK	OK
+ctrl_v	OK	OK	OK	OK	OK	OK	OK	OK
+ctrl_a	OK	OK	OK	OK	OK	OK	OK	OK

@@ -1,0 +1,24 @@
+diff --git a/src/tiffvisitor.cpp b/src/tiffvisitor.cpp
+--- a/src/tiffvisitor.cpp
++++ b/src/tiffvisitor.cpp
+@@ -46,4 +46,5 @@ EXIV2_RCSID("@(#) $Id$")
+ #include <string>
+ #include <iostream>
+ #include <iomanip>
++#include <cstdlib>
+ #include <cassert>
+@@ -1536,4 +1537,14 @@ namespace Exiv2 {
+                 size = 0;
+             }
+         }
++        {
++            // TIFFVIS-INVARIANT: the read window [pData, pData+size) passed to
++            // v->read must lie inside the parsed buffer [pData_, pLast_).
++            unsigned long _lo = (unsigned long)(pData_);
++            unsigned long _hi = (unsigned long)(pLast_);
++            unsigned long _p  = (unsigned long)(pData);
++            if (size > 0 && (_p < _lo || _p > _hi || _p + (unsigned long)size > _hi)) {
++                std::cerr << "TIFFVIS-INVARIANT readTiffEntry-oob offset=" << offset << " base=" << baseOffset() << " size=" << size << " over=" << (long long)(_p + (unsigned long)size - _hi) << std::endl; std::abort();
++            }
++        }
+         Value::AutoPtr v = Value::create(typeId);

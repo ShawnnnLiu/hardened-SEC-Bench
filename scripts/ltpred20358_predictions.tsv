@@ -1,0 +1,14 @@
+case	ours:before	ours:after	ours:gold	ours:assert_before	ours:assert_after	dev:before	dev:after
+elem_cce	OK	OK	OK	OK	OK	OK	OK
+elem_cpe	ASAN	OK	OK	INV	OK	ASAN	OK
+elem_lfe	OK	OK	OK	OK	OK	OK	OK
+elem_sce	OK	OK	OK	OK	OK	OK	OK
+poc	ASAN	OK	OK	INV	OK	ASAN	OK
+singleframe	OK	OK	OK	OK	OK	OK	OK
+size_n198	OK	OK	OK	OK	OK	OK	OK
+size_n397	OK	OK	OK	OK	OK	OK	OK
+size_n629	OK	OK	OK	OK	OK	OK	OK
+size_n868	OK	OK	OK	OK	OK	OK	OK
+size_n1000	ASAN	OK	OK	INV	OK	ASAN	OK
+size_n1124	ASAN	OK	OK	INV	OK	ASAN	OK
+size_n4780	ASAN	OK	OK	INV	OK	ASAN	OK

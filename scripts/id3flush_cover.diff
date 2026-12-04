@@ -1,0 +1,18 @@
+diff --git a/src/filters/reframe_mp3.c b/src/filters/reframe_mp3.c
+--- a/src/filters/reframe_mp3.c
++++ b/src/filters/reframe_mp3.c
+@@ -230,5 +230,6 @@ void id3dmx_flush(GF_Filter *filter, u8 *id3_buf, u32 id3_buf_size, GF_FilterPid
+ {
+ 	GF_BitStream *bs = gf_bs_new(id3_buf, id3_buf_size, GF_BITSTREAM_READ);
++	fprintf(stderr, "IDBUF-ENTRY id3dmx_flush id3_buf_size=%u\n", id3_buf_size); fflush(stderr);
+ 	char *sep_desc;
+ 	char *_buf=NULL;
+ 	u32 buf_alloc=0;
+@@ -269,6 +270,7 @@
+ 			_buf = gf_realloc(_buf, fsize+3);
+ 			buf_alloc = fsize+3;
+ 		}
++		if (buf_alloc < fsize+3) { fprintf(stderr, "IDBUF-INVARIANT fsize=%u buf_alloc=%u\n", fsize, buf_alloc); fflush(stderr); }
+ 		//read into _buf+1 so that buf+1 is always %2 mem aligned as it can be loaded as unsigned short
+ 		gf_bs_read_data(bs, _buf+1, fsize);
+ 		_buf[fsize+1]=0;

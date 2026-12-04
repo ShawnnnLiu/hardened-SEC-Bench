@@ -1,0 +1,12 @@
+diff --git a/libfaad/sbr_fbt.c b/libfaad/sbr_fbt.c
+index 5919c7b..b18c033 100644
+--- a/libfaad/sbr_fbt.c
++++ b/libfaad/sbr_fbt.c
+@@ -526,6 +526,7 @@ uint8_t derived_frequency_table(sbr_info *sbr, uint8_t bs_xover_band,
+     }
+ 
+     sbr->M = sbr->f_table_res[HI_RES][sbr->N_high] - sbr->f_table_res[HI_RES][0];
++    fprintf(stderr, "SBRM-DBG M=%d kx=%d N_high=%d N_master=%d\n", (int)sbr->M, (int)sbr->f_table_res[HI_RES][0], (int)sbr->N_high, (int)sbr->N_master); fflush(stderr);
+     sbr->kx = sbr->f_table_res[HI_RES][0];
+     if (sbr->kx > 32)
+         return 1;

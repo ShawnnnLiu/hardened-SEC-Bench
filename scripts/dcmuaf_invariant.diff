@@ -1,0 +1,24 @@
+diff --git a/coders/dcm.c b/coders/dcm.c
+index edc09e9..2fcb65a 100644
+--- a/coders/dcm.c
++++ b/coders/dcm.c
+@@ -3026,6 +3026,19 @@ static void *RelinquishDCMInfo(void *memory)
+ static inline void RelinquishDCMMemory(DCMInfo *info,DCMMap *map,
+   DCMStreamInfo *stream_info,LinkedListInfo *stack,unsigned char *data)
+ {
++  {
++    static void *dcmuaf_last_stream_info = (void *) 0;
++    if ((stream_info != (DCMStreamInfo *) 0) &&
++        ((void *) stream_info == dcmuaf_last_stream_info))
++      {
++        (void) fprintf(stderr,
++          "DCMFREE-INVARIANT second relinquish of stream_info=%p\n",
++          (void *) stream_info);
++        (void) fflush(stderr);
++        _exit(0);
++      }
++    dcmuaf_last_stream_info = (void *) stream_info;
++  }
+   if (info->scale != (Quantum *) NULL)
+     info->scale=(Quantum *) RelinquishMagickMemory(info->scale);
+   if (map->gray != (int *) NULL)

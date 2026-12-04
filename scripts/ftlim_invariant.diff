@@ -1,0 +1,43 @@
+diff --git a/libfaad/sbr_hfadj.c b/libfaad/sbr_hfadj.c
+index 3f310b8..c549b01 100644
+--- a/libfaad/sbr_hfadj.c
++++ b/libfaad/sbr_hfadj.c
+@@ -669,6 +669,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             for (m = ml1; m < ml2; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
++                if (m >= MAX_M) { fprintf(stderr, "FTABLE-INVARIANT calcgain m=%d ml1=%d ml2=%d M=%d\n", m, ml1, ml2, sbr->M); abort(); }
+ #ifndef SBR_LOW_POWER
+                 adj->G_lim_boost[l][m] = pow2_fix((G_lim[m] + G_boost) >> 1);
+ #else
+@@ -1128,6 +1129,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             for (m = ml1; m < ml2; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
++                if (m >= MAX_M) { fprintf(stderr, "FTABLE-INVARIANT calcgain m=%d ml1=%d ml2=%d M=%d\n", m, ml1, ml2, sbr->M); abort(); }
+ #ifndef SBR_LOW_POWER
+                 adj->G_lim_boost[l][m] = QUANTISE2REAL(pow2((G_lim[m] + G_boost) / 2.0));
+ #else
+@@ -1329,6 +1331,7 @@ static void calculate_gain(sbr_info *sbr, sbr_hfadj_info *adj, uint8_t ch)
+             for (m = ml1; m < ml2; m++)
+             {
+                 /* apply compensation to gain, noise floor sf's and sinusoid levels */
++                if (m >= MAX_M) { fprintf(stderr, "FTABLE-INVARIANT calcgain m=%d ml1=%d ml2=%d M=%d\n", m, ml1, ml2, sbr->M); abort(); }
+ #ifndef SBR_LOW_POWER
+                 adj->G_lim_boost[l][m] = sqrt(G_lim[m] * G_boost);
+ #else
+@@ -1574,12 +1577,14 @@ static void hf_assembly(sbr_info *sbr, sbr_hfadj_info *adj,
+ #endif
+ 
+             /* load new values into ringbuffer */
++            if (sbr->M > MAX_M) { fprintf(stderr, "FTABLE-INVARIANT hfasm-memcpy M=%d\n", sbr->M); abort(); }
+             memcpy(sbr->G_temp_prev[ch][sbr->GQ_ringbuf_index[ch]], adj->G_lim_boost[l], sbr->M*sizeof(real_t));
+             memcpy(sbr->Q_temp_prev[ch][sbr->GQ_ringbuf_index[ch]], adj->Q_M_lim_boost[l], sbr->M*sizeof(real_t));
+ 
+             for (m = 0; m < sbr->M; m++)
+             {
+                 qmf_t psi;
++                if (m >= MAX_M) { fprintf(stderr, "FTABLE-INVARIANT hfasm-loop m=%d M=%d\n", m, sbr->M); abort(); }
+ 
+                 G_filt = 0;
+                 Q_filt = 0;

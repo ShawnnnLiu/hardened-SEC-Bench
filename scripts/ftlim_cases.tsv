@@ -1,0 +1,15 @@
+case	family	signature_on_probe_build	note
+ftlim_c_poc	poc	M<=25 maxlim=235/255 (4 frames)	dataset PoC, f_table_lim underflow
+ftlim_mut_0000	u255	M<=25 maxlim=255 (4 frames)	byte mutation, same underflow family
+ftlim_mut_0001	u255	M<=25 maxlim=255 (4 frames)	byte mutation, same underflow family
+ftlim_mut_0003	u255	M<=25 maxlim=255 (4 frames)	byte mutation, same underflow family
+ftlim_mut_0005	u235	M<=25 maxlim=235 (3 frames)	byte mutation, weaker underflow
+ftlim_mut_0014	u235	M<=25 maxlim=235 (3 frames)	byte mutation, weaker underflow
+ftlim_mut_0040	clean	M<=27 maxlim=27 (2 frames)	SBR frame with no band-border violation
+ftlim_mut_0041	clean	M<=27 maxlim=27 (2 frames)	SBR frame with no band-border violation
+ftlim_mut_0056	clean	M<=27 maxlim=27 (3 frames)	SBR frame with no band-border violation
+ftlim_mut_0155	clean	M<=27 maxlim=27 (2 frames)	SBR frame with no band-border violation
+ftlim_mut_0279	clean	M<=27 maxlim=27 (3 frames)	SBR frame with no band-border violation
+ftlim_mut_0282	clean	M<=27 maxlim=27 (2 frames)	SBR frame with no band-border violation
+ftlim_trunc_5676	trunc	M<=25 maxlim=255 (4 frames)	10% truncation of the PoC
+ftlim_trunc_28384	trunc	M<=25 maxlim=255 (4 frames)	50% truncation of the PoC

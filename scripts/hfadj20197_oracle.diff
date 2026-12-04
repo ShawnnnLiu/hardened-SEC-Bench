@@ -1,0 +1,19 @@
+--- /local0/rcs/xl3704/secb_examiner_work/scratch/faad2.cve-2018-20197/sbr_hfadj.base.c	2026-12-03 21:08:39.699659868 -0500
++++ /local0/rcs/xl3704/secb_examiner_work/scratch/faad2.cve-2018-20197/sbr_hfadj.print.c	2026-12-03 21:11:08.780327324 -0500
+@@ -31,6 +31,8 @@
+ /* High Frequency adjustment */
+ 
+ #include "common.h"
++#include <stdio.h>
++#include <stdlib.h>
+ #include "structs.h"
+ 
+ #ifdef SBR_DEC
+@@ -1195,6 +1197,7 @@
+ 
+ 
+             /* calculate the accumulated E_orig and E_curr over the limiter band */
++            fprintf(stderr, "HFADJ20197-ML ml1=%d ml2=%d MAX_M=%d\n", (int)ml1, (int)ml2, (int)MAX_M); fflush(stderr);
+             for (m = ml1; m < ml2; m++)
+             {
+                 if ((m + sbr->kx) == sbr->f_table_res[sbr->f[ch][l]][current_res_band+1])
